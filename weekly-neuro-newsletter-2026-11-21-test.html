@@ -1,0 +1,802 @@
+<title>Neuro Research Briefing</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap">
+
+<style>
+:root {
+  --bg: #ffffff;
+  --bg-mast: #2c2825;
+  --bg-title: #f5f5f5;
+  --fg: #1a1a1a;
+  --fg-2: #333333;
+  --fg-3: #666666;
+  --fg-4: #999999;
+  --red: #9e2a1e;
+  --teal: #1a6b5a;
+  --blue: #2b5a8c;
+  --rule: #d4d4d4;
+  --rule-dark: #1a1a1a;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+  -webkit-font-smoothing: antialiased;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 0 56px; }
+
+.mast {
+  background: var(--bg-mast);
+  color: #f0ece4;
+  padding: 36px 28px 32px;
+  margin: 0 -16px 32px;
+  border-radius: 0 0 6px 6px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.mast-text { flex: 1; min-width: 0; }
+.mast-logo { flex-shrink: 0; width: 80px; height: 100px; opacity: 0.7; }
+@media (min-width: 760px) {
+  .mast { margin-left: -28px; margin-right: -28px; padding: 40px 36px 34px; }
+  .mast-logo { width: 90px; height: 112px; }
+}
+@media (max-width: 500px) {
+  .mast-logo { width: 60px; height: 75px; }
+}
+.mast-over {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #c8a882;
+  margin-bottom: 12px;
+}
+.mast h1 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: clamp(26px, 5vw, 38px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #f0ece4;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+.mast-sub {
+  font-size: 14.5px;
+  font-weight: 300;
+  color: #bbb5a8;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+.mast-byline {
+  font-size: 13px;
+  color: #a09888;
+  line-height: 1.5;
+}
+.mast-byline strong { font-weight: 600; color: #d0cab8; }
+
+.ed-note {
+  border-left: 3px solid var(--teal);
+  padding: 14px 20px;
+  margin-bottom: 28px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--fg-3);
+}
+.ed-note strong { font-weight: 600; color: var(--teal); }
+
+.lead {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.72;
+  color: var(--fg-2);
+  margin-bottom: 28px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--rule);
+}
+.lead em { font-style: italic; }
+
+.toc {
+  padding: 0 0 18px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--rule);
+}
+.toc-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  margin-bottom: 12px;
+}
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 5px 24px;
+}
+.toc-item {
+  font-size: 13px;
+  color: var(--fg-2);
+  padding: 2px 0;
+}
+.toc-item span {
+  color: var(--fg-4);
+  font-size: 11px;
+  margin-left: 4px;
+}
+
+.featured { margin-bottom: 36px; }
+.featured-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 20px;
+}
+
+.art-head {
+  background: var(--bg-title);
+  padding: 16px 20px 14px;
+  border-radius: 4px 4px 0 0;
+}
+.art-head h2, .art-head h3 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--teal);
+  letter-spacing: -0.01em;
+}
+.art-head h2 { font-size: 21px; }
+.art-head h3 { font-size: 18px; font-weight: 600; }
+
+.takeaway {
+  border-left: 3px solid var(--teal);
+  padding: 8px 16px;
+  margin: 12px 0;
+  font-size: 13.5px;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--fg-2);
+}
+.takeaway-label {
+  font-size: 9px;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--fg-4);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.art {
+  padding-bottom: 28px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--rule);
+}
+.art:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.art-meta {
+  font-size: 12.5px;
+  color: var(--fg-3);
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+.art-meta strong { font-weight: 600; color: var(--fg-2); }
+.art-meta i { font-style: italic; color: var(--fg-2); }
+.art-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--teal);
+  background: transparent;
+  border: 1px solid var(--teal);
+  border-radius: 3px;
+  padding: 1px 6px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.art-body {
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: var(--fg-2);
+}
+.art-link {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--blue);
+  text-decoration: none;
+  margin-top: 8px;
+}
+.art-link:hover { text-decoration: underline; }
+
+.sec { margin-bottom: 36px; }
+.sec-head {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--rule-dark);
+  margin-bottom: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.sec-count {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--fg-4);
+}
+
+@media (min-width: 600px) {
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 24px;
+  }
+  .pair .art {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 28px;
+  }
+  .pair .art:nth-child(odd) {
+    border-right: 1px solid var(--rule);
+    padding-right: 24px;
+  }
+  .pair .art-head h3 { font-size: 16px; }
+}
+
+.tbl-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--rule-dark);
+  margin-bottom: 16px;
+  margin-top: 40px;
+}
+.tbl-wrap { overflow-x: auto; }
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.tbl thead th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 10.5px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--bg-mast);
+  padding: 8px 10px;
+  white-space: nowrap;
+}
+.tbl thead th:first-child { border-radius: 4px 0 0 0; }
+.tbl thead th:last-child { border-radius: 0 4px 0 0; }
+.tbl tbody td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--fg-2);
+  vertical-align: top;
+}
+.tbl td:first-child { color: var(--fg-4); width: 28px; text-align: right; padding-right: 12px; }
+.tbl td:nth-child(2) { font-weight: 600; color: var(--fg); min-width: 160px; }
+.tbl i { font-style: italic; }
+
+.foot {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 2px solid var(--rule-dark);
+  font-size: 12px;
+  color: var(--fg-3);
+  line-height: 1.7;
+  text-align: center;
+}
+.foot p { margin-bottom: 6px; }
+.foot strong { font-weight: 600; color: var(--fg-2); }
+
+@media (max-width: 500px) {
+  .mast { padding: 28px 20px 24px; }
+  .mast h1 { font-size: 24px; }
+  .lead { font-size: 15.5px; }
+  .art-head { padding: 12px 16px 10px; }
+  .art-head h2 { font-size: 18px; }
+  .toc-grid { grid-template-columns: 1fr; }
+}
+</style>
+
+<div class="wrap">
+
+<header class="mast">
+  <div class="mast-text">
+    <div class="mast-over">Weekly Research Briefing &middot; 21 November 2026</div>
+    <h1>Neurosurgery, Neurology &amp; Neuroscience</h1>
+    <div class="mast-sub">Research highlights across clinical practice, neuroscience and translational medicine</div>
+    <div class="mast-byline"><strong>Supervising Curator:</strong> G Narenthiran FEBNS FRCS(SN) &middot; g_narenthiran@hotmail.com</div>
+  </div>
+  <svg class="mast-logo" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#c8a882" stroke-linecap="round" stroke-linejoin="round"><path d="M50,55 L50,38" stroke-width="1.8"/><path d="M50,52 C40,46 24,38 12,28 C6,23 2,18 2,12" stroke-width="1.4"/><path d="M32,42 C22,36 12,28 6,20 C2,14 0,10 0,6" stroke-width="0.9"/><path d="M24,38 C16,32 8,24 4,16 C2,12 2,8 4,4" stroke-width="0.7"/><path d="M12,28 C8,22 4,16 2,10" stroke-width="0.7"/><path d="M12,28 C6,26 2,22 0,16" stroke-width="0.55"/><path d="M6,20 C2,16 0,12 0,8" stroke-width="0.5"/><path d="M6,20 C4,14 2,8 2,4" stroke-width="0.45"/><path d="M2,12 C0,8 0,4 2,2" stroke-width="0.4"/><path d="M4,16 C2,10 2,6 4,2" stroke-width="0.35"/><path d="M0,6 C0,4 2,2 4,0" stroke-width="0.35"/><path d="M0,16 C0,12 0,8 0,4" stroke-width="0.35"/><path d="M4,4 C6,2 8,0 10,0" stroke-width="0.3"/><path d="M0,8 C0,4 0,2 2,0" stroke-width="0.3"/><path d="M50,50 C42,44 28,36 16,26 C10,20 6,14 6,8" stroke-width="1.1"/><path d="M28,36 C20,30 12,22 8,14 C6,10 6,6 8,2" stroke-width="0.7"/><path d="M20,30 C14,24 8,18 6,12 C4,8 4,4 6,2" stroke-width="0.55"/><path d="M16,26 C12,20 8,14 6,8" stroke-width="0.5"/><path d="M8,14 C6,10 6,6 8,2" stroke-width="0.4"/><path d="M6,8 C4,4 6,2 8,0" stroke-width="0.35"/><path d="M8,2 C10,0 12,0 14,0" stroke-width="0.3"/><path d="M50,48 C44,42 34,32 24,22 C18,16 14,10 14,4" stroke-width="0.9"/><path d="M34,32 C26,26 18,18 14,10 C12,6 12,2 14,0" stroke-width="0.6"/><path d="M24,22 C20,16 16,10 14,4" stroke-width="0.5"/><path d="M18,18 C16,12 14,8 16,4" stroke-width="0.4"/><path d="M14,10 C12,6 14,2 16,0" stroke-width="0.35"/><path d="M14,4 C14,2 16,0 18,0" stroke-width="0.3"/><path d="M50,44 C46,36 38,26 30,16 C26,10 22,6 22,2" stroke-width="0.7"/><path d="M38,26 C34,20 28,12 24,6 C22,2 24,0 26,0" stroke-width="0.5"/><path d="M30,16 C28,10 26,6 26,2" stroke-width="0.4"/><path d="M22,2 C22,0 24,0 26,0" stroke-width="0.3"/><path d="M50,38 C48,28 44,18 40,8 C38,4 36,2 36,0" stroke-width="0.6"/><path d="M50,38 C52,28 56,18 60,8 C62,4 64,2 64,0" stroke-width="0.6"/><path d="M50,38 C50,26 50,14 50,4 C50,2 50,0 50,0" stroke-width="0.65"/><path d="M50,38 C46,26 42,14 38,6 C36,2 34,0 32,0" stroke-width="0.5"/><path d="M50,38 C54,26 58,14 62,6 C64,2 66,0 68,0" stroke-width="0.5"/><path d="M40,8 C38,4 38,0 40,0" stroke-width="0.3"/><path d="M60,8 C62,4 62,0 60,0" stroke-width="0.3"/><path d="M50,4 C48,0 46,0 44,0" stroke-width="0.3"/><path d="M50,4 C52,0 54,0 56,0" stroke-width="0.3"/><path d="M50,52 C60,46 76,38 88,28 C94,23 98,18 98,12" stroke-width="1.4"/><path d="M68,42 C78,36 88,28 94,20 C98,14 100,10 100,6" stroke-width="0.9"/><path d="M76,38 C84,32 92,24 96,16 C98,12 98,8 96,4" stroke-width="0.7"/><path d="M88,28 C92,22 96,16 98,10" stroke-width="0.7"/><path d="M88,28 C94,26 98,22 100,16" stroke-width="0.55"/><path d="M94,20 C98,16 100,12 100,8" stroke-width="0.5"/><path d="M94,20 C96,14 98,8 98,4" stroke-width="0.45"/><path d="M98,12 C100,8 100,4 98,2" stroke-width="0.4"/><path d="M96,16 C98,10 98,6 96,2" stroke-width="0.35"/><path d="M100,6 C100,4 98,2 96,0" stroke-width="0.35"/><path d="M100,16 C100,12 100,8 100,4" stroke-width="0.35"/><path d="M96,4 C94,2 92,0 90,0" stroke-width="0.3"/><path d="M100,8 C100,4 100,2 98,0" stroke-width="0.3"/><path d="M50,50 C58,44 72,36 84,26 C90,20 94,14 94,8" stroke-width="1.1"/><path d="M72,36 C80,30 88,22 92,14 C94,10 94,6 92,2" stroke-width="0.7"/><path d="M80,30 C86,24 92,18 94,12 C96,8 96,4 94,2" stroke-width="0.55"/><path d="M84,26 C88,20 92,14 94,8" stroke-width="0.5"/><path d="M92,14 C94,10 94,6 92,2" stroke-width="0.4"/><path d="M94,8 C96,4 94,2 92,0" stroke-width="0.35"/><path d="M92,2 C90,0 88,0 86,0" stroke-width="0.3"/><path d="M50,48 C56,42 66,32 76,22 C82,16 86,10 86,4" stroke-width="0.9"/><path d="M66,32 C74,26 82,18 86,10 C88,6 88,2 86,0" stroke-width="0.6"/><path d="M76,22 C80,16 84,10 86,4" stroke-width="0.5"/><path d="M82,18 C84,12 86,8 84,4" stroke-width="0.4"/><path d="M86,10 C88,6 86,2 84,0" stroke-width="0.35"/><path d="M86,4 C86,2 84,0 82,0" stroke-width="0.3"/><path d="M50,44 C54,36 62,26 70,16 C74,10 78,6 78,2" stroke-width="0.7"/><path d="M62,26 C66,20 72,12 76,6 C78,2 76,0 74,0" stroke-width="0.5"/><path d="M70,16 C72,10 74,6 74,2" stroke-width="0.4"/><path d="M78,2 C78,0 76,0 74,0" stroke-width="0.3"/><path d="M50,55 L50,95" stroke-width="2.8"/><path d="M55,90 C64,88 66,82 60,78 C52,74 42,76 40,70 C38,64 48,60 56,62 C64,64 66,58 62,54 C58,50 48,52 46,56" stroke-width="2"/><path d="M46,56 C42,58 36,56 36,52 C36,48 42,47 46,50" stroke-width="1.8"/><circle cx="39" cy="52" r="0.9" fill="#c8a882"/><path d="M36,52 L31,50 M36,52 L31,54" stroke-width="0.7"/><path d="M50,95 C42,102 28,112 16,120" stroke-width="1.5"/><path d="M50,95 C58,102 72,112 84,120" stroke-width="1.5"/><path d="M50,90 C44,96 34,104 24,112" stroke-width="1.0"/><path d="M50,90 C56,96 66,104 76,112" stroke-width="1.0"/><path d="M50,85 C46,90 40,96 34,102" stroke-width="0.7"/><path d="M50,85 C54,90 60,96 66,102" stroke-width="0.7"/><path d="M16,120 C12,124 8,130 4,136" stroke-width="0.9"/><path d="M16,120 C14,126 10,132 6,138" stroke-width="0.7"/><path d="M84,120 C88,124 92,130 96,136" stroke-width="0.9"/><path d="M84,120 C86,126 90,132 94,138" stroke-width="0.7"/><path d="M24,112 C20,116 14,122 10,128" stroke-width="0.6"/><path d="M76,112 C80,116 86,122 90,128" stroke-width="0.6"/><path d="M34,102 C30,106 24,112 20,118" stroke-width="0.5"/><path d="M66,102 C70,106 76,112 80,118" stroke-width="0.5"/><path d="M50,95 C50,106 50,118 50,130" stroke-width="1.0"/><path d="M50,130 C48,134 46,138 44,140" stroke-width="0.5"/><path d="M50,130 C52,134 54,138 56,140" stroke-width="0.5"/><path d="M50,130 C50,136 50,140 50,140" stroke-width="0.45"/><g fill="#c8a882" stroke="none" opacity="0.35"><ellipse cx="4" cy="137" rx="2.5" ry="1.3" transform="rotate(-70 4 137)"/><ellipse cx="96" cy="137" rx="2.5" ry="1.3" transform="rotate(70 96 137)"/><ellipse cx="6" cy="139" rx="2" ry="1" transform="rotate(-60 6 139)"/><ellipse cx="94" cy="139" rx="2" ry="1" transform="rotate(60 94 139)"/><ellipse cx="10" cy="129" rx="2" ry="1" transform="rotate(-50 10 129)"/><ellipse cx="90" cy="129" rx="2" ry="1" transform="rotate(50 90 129)"/><ellipse cx="20" cy="119" rx="1.8" ry="1" transform="rotate(-40 20 119)"/><ellipse cx="80" cy="119" rx="1.8" ry="1" transform="rotate(40 80 119)"/><ellipse cx="44" cy="140" rx="1.5" ry="0.8"/><ellipse cx="56" cy="140" rx="1.5" ry="0.8"/><ellipse cx="50" cy="140" rx="1.2" ry="0.8"/></g></g></svg>
+</header>
+
+<div class="ed-note"><strong>Editorial note:</strong> This briefing was collated with the assistance of AI. It is for information only and is not medical advice. AI-generated summaries may omit context or contain errors; please consult and verify each linked original source before relying on any finding.</div>
+
+<p class="lead">This week's headline is the publication in <em>The Lancet</em> of the REMODEL-1 and REMODEL-2 phase III trials, which demonstrate superiority of remibrutinib — a covalent Bruton tyrosine kinase inhibitor — over teriflunomide in relapsing multiple sclerosis, potentially inaugurating a new oral DMT class with direct CNS-penetrant immunomodulation. In parallel, <em>Nature Neuroscience</em> delivers a paradigm-shifting finding: microglia actively dismantle motor memory traces by phagocytosing myelin sheaths on memory-encoding axons, reframing forgetting as an immunologically mediated process rather than passive decay. A landmark meta-analysis in <em>JNNP</em> pools RCT data on extended-window thrombolysis (4.5–24 hours) in acute ischaemic stroke, providing the first systematic efficacy estimate for late-presenting patients selected by imaging. Meanwhile, the SILVIA multicentre RCT in <em>JNS: Spine</em> (n=222) shows concurrent triangular fusion implant placement superjacent to S2AI screws reduces new-onset sacroiliac joint pain from 8.5% to 1.1% at 24 months (p=0.018), and <em>World Neurosurgery</em> reports the first deployment of a 3D-printed patient-specific aneurysm clip — a step towards truly personalised neurovascular instrumentation.</p>
+
+<div class="toc">
+  <div class="toc-title">In This Issue &middot; 38 Articles</div>
+  <div class="toc-grid">
+    <div class="toc-item">Cerebrovascular &amp; Stroke <span>4</span></div>
+    <div class="toc-item">MS &amp; Neuroimmunology <span>4</span></div>
+    <div class="toc-item">Brain Tumours &amp; Neuro-oncology <span>3</span></div>
+    <div class="toc-item">Neurotrauma &amp; Critical Care <span>2</span></div>
+    <div class="toc-item">Spine &amp; Spinal Cord <span>5</span></div>
+    <div class="toc-item">Neurovascular &amp; Skull Base <span>2</span></div>
+    <div class="toc-item">Paediatric NS &amp; Peripheral Nerve <span>2</span></div>
+    <div class="toc-item">Neurology &amp; Cognition <span>3</span></div>
+    <div class="toc-item">Neurodegeneration &amp; Glymphatic <span>4</span></div>
+    <div class="toc-item">Neuropathology <span>3</span></div>
+    <div class="toc-item">Neuroscience &amp; Neural Engineering <span>5</span></div>
+    <div class="toc-item">AI in Clinical Neurosciences <span>1</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ FEATURED ═══════════════════════════════ -->
+
+<div class="featured">
+  <div class="featured-label">Featured This Week</div>
+
+  <div class="art">
+    <div class="art-head"><h2>Remibrutinib versus Teriflunomide in Relapsing Multiple Sclerosis (REMODEL-1 and REMODEL-2 Phase III Trials)</h2></div>
+    <div class="takeaway"><span class="takeaway-label">Takeaway</span> BTK inhibitors may become a first-line oral MS therapy with superior CNS penetration compared to existing DMTs — both REMODEL trials met their primary endpoint of reduced annualised relapse rate.</div>
+    <div class="art-meta"><strong>Source:</strong> <i>The Lancet</i> &middot; 21 Nov 2026 <span class="art-tag">Neuroimmunology</span></div>
+    <p class="art-body">Two parallel phase III RCTs evaluating remibrutinib, a covalent BTK inhibitor, against teriflunomide in patients with relapsing MS. Both trials met their primary endpoint of reduced annualised relapse rate. BTK inhibitors represent a mechanistically distinct oral class that targets B-cell and myeloid cell signalling within the CNS, potentially offering advantages over current first-line agents in both efficacy and CNS-penetrant immunomodulation.</p>
+    <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/42915009/" target="_blank" rel="noopener">Original source &#x2197;</a>
+  </div>
+
+  <div class="art">
+    <div class="art-head"><h2>Microglia Mediate Motor Memory Decay via Myelin Phagocytosis</h2></div>
+    <div class="takeaway"><span class="takeaway-label">Takeaway</span> Microglial modulation could become a therapeutic target for preserving motor function during neurorehabilitation after CNS surgery — myelin phagocytosis is now established as an active forgetting mechanism.</div>
+    <div class="art-meta"><strong>Source:</strong> <i>Nature Neuroscience</i> &middot; 17 Nov 2026 <span class="art-tag">Neuroscience</span></div>
+    <p class="art-body">Groundbreaking study demonstrating that microglia actively prune myelin sheaths on axons encoding motor memories, leading to memory decay. This establishes microglial myelin phagocytosis as an active forgetting mechanism rather than merely a pathological process, with profound implications for understanding motor rehabilitation after neurosurgical procedures and the neurobiology of skill retention.</p>
+    <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/43045846/" target="_blank" rel="noopener">Original source &#x2197;</a>
+  </div>
+
+  <div class="art">
+    <div class="art-head"><h2>Extended Window Thrombolysis (4.5–24 Hours) in Acute Ischaemic Stroke: Systematic Review and Meta-Analysis of RCTs</h2></div>
+    <div class="takeaway"><span class="takeaway-label">Takeaway</span> This meta-analysis will shape emerging guidelines on extended-window thrombolysis and identifies imaging-based selection criteria for late-presenting stroke patients.</div>
+    <div class="art-meta"><strong>Source:</strong> <i>Journal of Neurology, Neurosurgery &amp; Psychiatry</i> &middot; 18 Nov 2026 <span class="art-tag">Vascular Neurology</span></div>
+    <p class="art-body">Systematic review and meta-analysis of RCTs examining intravenous thrombolysis in the extended time window (4.5–24 hours) for acute ischaemic stroke. Provides the first pooled estimate of efficacy and safety for late-window thrombolysis, an area of active clinical controversy following recent trials. The analysis addresses optimal patient selection criteria for extended-window treatment.</p>
+    <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/43051983/" target="_blank" rel="noopener">Original source &#x2197;</a>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ CEREBROVASCULAR ═══════════════════════════ -->
+
+<div class="sec">
+  <div class="sec-head">Cerebrovascular &amp; Stroke <span class="sec-count">4 articles</span></div>
+
+  <div class="art">
+    <div class="art-head"><h3>Anticoagulants versus Aspirin in Embolic Stroke of Undetermined Source: Individual Patient Data Meta-Analysis</h3></div>
+    <div class="takeaway"><span class="takeaway-label">Takeaway</span> Empirical anticoagulation in unselected ESUS confers no net benefit; subgroup-guided therapy using PFO and atrial biomarkers is the way forward.</div>
+    <div class="art-meta"><strong>Source:</strong> <i>The Lancet Neurology</i> &middot; 20 Nov 2026 <span class="art-tag">Vascular Neurology</span></div>
+    <p class="art-body">IPD meta-analysis of major ESUS trials comparing direct oral anticoagulants with aspirin. The pooled analysis provides definitive evidence on the lack of overall benefit for empirical anticoagulation in unselected ESUS populations, while identifying subgroups (e.g. those with patent foramen ovale or atrial cardiopathy biomarkers) who may derive net benefit.</p>
+    <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/43063957/" target="_blank" rel="noopener">Original source &#x2197;</a>
+  </div>
+
+  <div class="art">
+    <div class="art-head"><h3>Large Language Models Predict Functional Outcomes After Acute Ischaemic Stroke</h3></div>
+    <div class="takeaway"><span class="takeaway-label">Takeaway</span> LLMs show competitive prognostic accuracy for 90-day mRS in stroke but require prospective validation before clinical deployment.</div>
+    <div class="art-meta"><strong>Source:</strong> <i>Neurosurgery</i> &middot; 19 Nov 2026 <span class="art-tag">Vascular / AI</span></div>
+    <p class="art-body">Evaluates the performance of commercial LLMs in predicting 90-day modified Rankin Scale outcomes in acute ischaemic stroke patients. The study benchmarks LLM predictions against established prognostic scores (ASTRAL, DRAGON) and logistic regression models, contributing to the growing literature on AI-assisted clinical decision support in cerebrovascular disease.</p>
+    <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/43055493/" target="_blank" rel="noopener">Original source &#x2197;</a>
+  </div>
+
+  <div class="pair">
+    <div class="art">
+      <div class="art-head"><h3>Disappearance of Post-Operative SWI Lesions After Flow Diverter Treatment</h3></div>
+      <div class="takeaway"><span class="takeaway-label">Takeaway</span> Post-flow-diverter SWI lesions are frequently transient microembolic phenomena — do not over-interpret them as permanent injury.</div>
+      <div class="art-meta"><strong>Source:</strong> <i>AJNR</i> &middot; 20 Nov 2026 <span class="art-tag">Neuroradiology</span></div>
+      <p class="art-body">Reports the natural history of SWI lesions detected after flow diverter deployment for intracranial aneurysms. Many post-procedural SWI-hyperintense foci resolve spontaneously on follow-up imaging, suggesting transient microembolic phenomena rather than permanent parenchymal injury.</p>
+      <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/43064504/" target="_blank" rel="noopener">Original source &#x2197;</a>
+    </div>
+    <div class="art">
+      <div class="art-head"><h3>2026 AHA/ASA Stroke Guidelines Update: What Radiologists Need to Know</h3></div>
+      <div class="takeaway"><span class="takeaway-label">Takeaway</span> Essential reading for neurovascular on-call coverage — updated imaging criteria for thrombectomy candidacy including extended time windows.</div>
+      <div class="art-meta"><strong>Source:</strong> <i>AJNR</i> &middot; 19 Nov 2026 <span class="art-tag">Neuroradiology</span></div>
+      <p class="art-body">Targeted review summarising the updated 2026 AHA/ASA acute stroke management guidelines from the neuroradiology perspective. Highlights revised imaging selection criteria for mechanical thrombectomy, updated perfusion imaging protocols, and the role of vessel wall imaging in stroke aetiology.</p>
+      <a class="art-link" href="https://www.ajnr.org/content/early/2026/11/19/ajnr.A8622" target="_blank" rel="noopener">Original source &#x2197;</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MS & NEUROIMMUNOLOGY ═══════════════════════ -->
+
+<div class="sec">
+  <div class="sec-head">Multiple Sclerosis &amp; Neuroimmunology <span class="sec-count">4 articles</span></div>
+
+  <div class="art">
+    <div class="art-head"><h3>Cortical and Meningeal Neuroimmune Interactions in Migraine</h3></div>
+    <div class="takeaway"><span class="takeaway-label">Takeaway</span> The cortical-meningeal neuroimmune feedback loop via CGRP/PACAP suggests additional therapeutic targets beyond anti-CGRP monoclonal antibodies.</div>
+    <div class="art-meta"><strong>Source:</strong> <i>Brain</i> &middot; 20 Nov 2026 <span class="art-tag">Headache</span></div>
+    <p class="art-body">Elucidates the bidirectional signalling between cortical neurons and meningeal immune cells during migraine attacks. Cortical spreading depression activates meningeal mast cells and macrophages via CGRP and PACAP release, which in turn sensitise trigeminal afferents, establishing a molecular feedback loop that perpetuates the headache phase.</p>
+    <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/43061830/" target="_blank" rel="noopener">Original source &#x2197;</a>
+  </div>
+
+  <div class="art">
+    <div class="art-head"><h3>ERN EURO-NMD Expert Opinion on New Biologic Therapies in Myasthenia Gravis</h3></div>
+    <div class="takeaway"><span class="takeaway-label">Takeaway</span> This Delphi consensus covers 11 key topics including patient selection, switching between complement inhibitors and FcRn blockers, and corticosteroid tapering in MG.</div>
+    <div class="art-meta"><strong>Source:</strong> <i>Brain</i> &middot; 19 Nov 2026 <span class="art-tag">Neuromuscular</span></div>
+    <p class="art-body">European Reference Network consensus on the management of new biologic therapies (complement inhibitors and neonatal Fc-receptor blockers) in myasthenia gravis. Developed through a modified Delphi process, the paper covers patient selection, treatment response definitions, switching strategies, corticosteroid tapering, and the potential role of biologics as early-line therapies.</p>
+    <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/43053524/" target="_blank" rel="noopener">Original source &#x2197;</a>
+  </div>
+
+  <div class="pair">
+    <div class="art">
+      <div class="art-head"><h3>Genetically Predicted MRI Phenotypes and Multiple Sclerosis Risk</h3></div>
+      <div class="takeaway"><span class="takeaway-label">Takeaway</span> Pre-existing brain structural variation may modify MS risk independently of inflammatory mechanisms — a potential avenue for risk stratification.</div>
+      <div class="art-meta"><strong>Source:</strong> <i>Annals of Neurology</i> &middot; 17 Nov 2026 <span class="art-tag">Neurogenetics</span></div>
+      <p class="art-body">Mendelian randomisation study using genetically predicted brain MRI phenotypes as exposures to infer causal relationships with MS susceptibility. Identifies specific structural brain endophenotypes that confer risk.</p>
+      <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/43042456/" target="_blank" rel="noopener">Original source &#x2197;</a>
+    </div>
+    <div class="art">
+      <div class="art-head"><h3>AI-Assisted Longitudinal MRI Assessment in Multiple Sclerosis</h3></div>
+      <div class="takeaway"><span class="takeaway-label">Takeaway</span> AI-assisted MS MRI comparison could standardise lesion monitoring and reduce inter-observer variability in clinical trials and routine care.</div>
+      <div class="art-meta"><strong>Source:</strong> <i>Neuroradiology</i> &middot; 20 Nov 2026 <span class="art-tag">Neuroradiology / AI</span></div>
+      <p class="art-body">Evaluates an AI pipeline for automated longitudinal comparison of MS brain MRI studies, including lesion counting, volumetric change detection, and new/enlarging lesion identification. Demonstrates high concordance with expert neuroradiologist consensus reads.</p>
+      <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/43062681/" target="_blank" rel="noopener">Original source &#x2197;</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ BRAIN TUMOURS & NEURO-ONCOLOGY ═══════════════════ -->
+
+<div class="sec">
+  <div class="sec-head">Brain Tumours &amp; Neuro-oncology <span class="sec-count">3 articles</span></div>
+
+  <div class="art">
+    <div class="art-head"><h3>Medical Imaging Exposure and Paediatric Brain Tumour Risk</h3></div>
+    <div class="takeaway"><span class="takeaway-label">Takeaway</span> Paediatric neurosurgeons should minimise cumulative CT exposure; consider MRI or clinical follow-up for shunt evaluation and mild head injury.</div>
+    <div class="art-meta"><strong>Source:</strong> <i>JAMA</i> &middot; 19 Nov 2026 <span class="art-tag">Neuro-oncology / Epidemiology</span></div>
+    <p class="art-body">Large population-based study examining the association between cumulative diagnostic imaging radiation exposure in childhood and subsequent risk of CNS tumours. The findings reinforce the ALARA principle and support judicious use of CT in the paediatric population, particularly for shunt surveillance and head injury assessment.</p>
+    <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/43056070/" target="_blank" rel="noopener">Original source &#x2197;</a>
+  </div>
+
+  <div class="pair">
+    <div class="art">
+      <div class="art-head"><h3>Adaptive Replanning in Hypofractionated SRS for Large Brain Metastases</h3></div>
+      <div class="takeaway"><span class="takeaway-label">Takeaway</span> Inter-fractional volume reduction (≥10% in 41% of cases) independently predicts 1-year local control (HR 0.91/1% decrease, p=0.031) and may guide adaptive replanning.</div>
+      <div class="art-meta"><strong>Source:</strong> <i>World Neurosurgery</i> &middot; 20 Nov 2026 <span class="art-tag">SRS / Brain Tumour</span></div>
+      <p class="art-body">Retrospective study of 103 large brain metastases (&gt;7 cc) treated with hypofractionated Gamma Knife SRS. 41% demonstrated ≥10% inter-fractional tumour volume reduction. Adaptive replanning was feasible and not associated with increased toxicity.</p>
+      <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/43064110/" target="_blank" rel="noopener">Original source &#x2197;</a>
+    </div>
+    <div class="art">
+      <div class="art-head"><h3>Early Mortality After Glioblastoma Surgery: Risk Factors and Trends</h3></div>
+      <div class="takeaway"><span class="takeaway-label">Takeaway</span> These population-level benchmarking data should inform preoperative risk stratification and consent for GBM surgery.</div>
+      <div class="art-meta"><strong>Source:</strong> <i>World Neurosurgery</i> &middot; 18 Nov 2026 <span class="art-tag">Neuro-oncology</span></div>
+      <p class="art-body">Population-based analysis of early postoperative mortality (30- and 90-day) following GBM resection, identifying independent risk factors including age, performance status, extent of resection, and comorbidity burden.</p>
+      <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/43051457/" target="_blank" rel="noopener">Original source &#x2197;</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ NEUROTRAUMA ═══════════════════════════ -->
+
+<div class="sec">
+  <div class="sec-head">Neurotrauma &amp; Critical Care <span class="sec-count">2 articles</span></div>
+
+  <div class="art">
+    <div class="art-head"><h3>NLRP3 Inflammasome Inhibition Preserves Microglial Architecture After Traumatic Brain Injury</h3></div>
+    <div class="takeaway"><span class="takeaway-label">Takeaway</span> NLRP3 inhibitors warrant clinical trial evaluation as an acute neuroprotective strategy in moderate-to-severe TBI.</div>
+    <div class="art-meta"><strong>Source:</strong> <i>Cell Reports Medicine</i> &middot; 20 Nov 2026 <span class="art-tag">Neurotrauma</span></div>
+    <p class="art-body">Demonstrates that pharmacological NLRP3 inhibition preserves homeostatic microglial morphology and reduces neuroinflammatory cascades following experimental TBI. The intervention attenuated secondary injury and improved functional outcomes, positioning NLRP3 as a druggable target for neuroprotection in the acute post-traumatic period.</p>
+    <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/43063935/" target="_blank" rel="noopener">Original source &#x2197;</a>
+  </div>
+
+  <div class="art">
+    <div class="art-head"><h3>Decompressive Surgery in Infants ≤3 Years: Systematic Review</h3></div>
+    <div class="takeaway"><span class="takeaway-label">Takeaway</span> Decompressive craniectomy in infants requires distinct technical and timing considerations; cranioplasty strategy must account for ongoing cranial growth.</div>
+    <div class="art-meta"><strong>Source:</strong> <i>Child's Nervous System</i> &middot; 20 Nov 2026 <span class="art-tag">Paediatric NS</span></div>
+    <p class="art-body">Systematic review of decompressive craniectomy in infants and toddlers (≤3 years), a population with unique biomechanical and developmental considerations including open sutures, evolving calvarial thickness, and rapid brain growth. Analyses indications, timing, cranioplasty strategies, and neurodevelopmental outcomes.</p>
+    <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/43058265/" target="_blank" rel="noopener">Original source &#x2197;</a>
+  </div>
+</div>
+
+<!-- ═══════════════════════ SPINE & SPINAL CORD ═══════════════════════ -->
+
+<div class="sec">
+  <div class="sec-head">Spine &amp; Spinal Cord <span class="sec-count">5 articles</span></div>
+
+  <div class="art">
+    <div class="art-head"><h3>Triangular Fusion Implant Superjacent to S2AI Screws Reduces SIJ Pain: 24-Month RCT Results</h3></div>
+    <div class="takeaway"><span class="takeaway-label">Takeaway</span> SILVIA RCT (n=222): concurrent SIJ stabilisation reduces new-onset SIJ pain from 8.5% to 1.1% at 24 months (p=0.018) without increasing revision rates.</div>
+    <div class="art-meta"><strong>Source:</strong> <i>JNS: Spine</i> &middot; 20 Nov 2026 <span class="art-tag">Spine Surgery</span></div>
+    <p class="art-body">Prospective multicentre RCT (SILVIA trial, n=222 across 29 centres) demonstrating that concurrent placement of a triangular titanium implant superjacent to an S2AI screw during multilevel spinal fusion significantly reduces new-onset sacroiliac joint pain at 24 months (1.1% vs 8.5%, p=0.018) without increasing revision rates. SIJ pain was common at baseline (15.8%).</p>
+    <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/43063482/" target="_blank" rel="noopener">Original source &#x2197;</a>
+  </div>
+
+  <div class="art">
+    <div class="art-head"><h3>Novel Classification System for Intramedullary Spinal Cord Arteriovenous Malformations</h3></div>
+    <div class="takeaway"><span class="takeaway-label">Takeaway</span> Standardised angioarchitectural classification will improve interdisciplinary communication and treatment planning for spinal cord AVMs.</div>
+    <div class="art-meta"><strong>Source:</strong> <i>Journal of Neurosurgery</i> &middot; 20 Nov 2026 <span class="art-tag">Neurovascular / Spine</span></div>
+    <p class="art-body">Proposes a comprehensive angioarchitectural classification for intramedullary spinal cord AVMs based on feeding artery anatomy, nidus morphology, and venous drainage patterns. The system aims to standardise terminology and guide therapeutic decision-making between microsurgical resection, embolisation, and combined approaches.</p>
+    <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/43063481/" target="_blank" rel="noopener">Original source &#x2197;</a>
+  </div>
+
+  <div class="art">
+    <div class="art-head"><h3>Gait Dysfunction in Cervical Spondylotic Myelopathy: Spine CORe Study</h3></div>
+    <div class="takeaway"><span class="takeaway-label">Takeaway</span> Quantitative gait analysis may supplement clinical grading (JOA/mJOA) for surgical decision-making in cervical spondylotic myelopathy.</div>
+    <div class="art-meta"><strong>Source:</strong> <i>JNS: Spine</i> &middot; 20 Nov 2026 <span class="art-tag">Spinal Surgery</span></div>
+    <p class="art-body">Prospective multicentre analysis from the Spine CORe consortium characterising gait dysfunction patterns in CSM using quantitative gait analysis. Correlates specific spatiotemporal gait parameters with myelopathy severity grades and surgical outcomes, potentially enabling more objective assessment of operative candidacy.</p>
+    <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/43063466/" target="_blank" rel="noopener">Original source &#x2197;</a>
+  </div>
+
+  <div class="pair">
+    <div class="art">
+      <div class="art-head"><h3>Novel Surgical Technique for Post-Traumatic Syringomyelia Extending to the Medulla</h3></div>
+      <div class="takeaway"><span class="takeaway-label">Takeaway</span> A combined approach addressing both adhesiolysis and cyst drainage offers improved outcomes for post-traumatic syringomyelia with cranial extension.</div>
+      <div class="art-meta"><strong>Source:</strong> <i>Neurosurgery</i> &middot; 19 Nov 2026 <span class="art-tag">Spinal Surgery</span></div>
+      <p class="art-body">Describes a novel operative approach for post-traumatic syringomyelia with cranial extension to the cervicomedullary junction, addressing both arachnoid adhesions and progressive cystic expansion into the brainstem.</p>
+      <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/43055509/" target="_blank" rel="noopener">Original source &#x2197;</a>
+    </div>
+    <div class="art">
+      <div class="art-head"><h3>GPT-4 versus Human Detection of Adverse Events in Spine Surgery Notes</h3></div>
+      <div class="takeaway"><span class="takeaway-label">Takeaway</span> LLM-assisted adverse event detection could enhance spine surgery registry completeness but requires human review for edge cases.</div>
+      <div class="art-meta"><strong>Source:</strong> <i>Neurosurgery Practice</i> &middot; 20 Nov 2026 <span class="art-tag">Spine / AI</span></div>
+      <p class="art-body">Head-to-head comparison of GPT-4 and trained human abstractors for identifying adverse events in spine surgery operative and discharge notes. Demonstrates potential for LLM-assisted safety surveillance while identifying failure modes.</p>
+      <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/43061178/" target="_blank" rel="noopener">Original source &#x2197;</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ NEUROVASCULAR & SKULL BASE ═══════════════════ -->
+
+<div class="sec">
+  <div class="sec-head">Neurovascular &amp; Skull Base Surgery <span class="sec-count">2 articles</span></div>
+
+  <div class="pair">
+    <div class="art">
+      <div class="art-head"><h3>First Functional 3D-Printed Patient-Specific Aneurysm Clip</h3></div>
+      <div class="takeaway"><span class="takeaway-label">Takeaway</span> 3D-printed patient-specific clips represent the next frontier in cerebrovascular microsurgery, moving towards truly personalised surgical instrumentation.</div>
+      <div class="art-meta"><strong>Source:</strong> <i>World Neurosurgery</i> &middot; 19 Nov 2026 <span class="art-tag">Neurovascular</span></div>
+      <p class="art-body">Reports the first deployment of a 3D-printed, patient-specific titanium aneurysm clip designed from preoperative CTA/DSA reconstruction. The bespoke clip geometry was optimised for individual aneurysm neck morphology.</p>
+      <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/43057574/" target="_blank" rel="noopener">Original source &#x2197;</a>
+    </div>
+    <div class="art">
+      <div class="art-head"><h3>Vascularized Temporalis Muscle Flap for Recalcitrant CSF Leak After Endonasal Pituitary Surgery</h3></div>
+      <div class="takeaway"><span class="takeaway-label">Takeaway</span> The pedicled TMF is a viable salvage option for recurrent post-endonasal CSF leaks when conventional intranasal flaps are unavailable (8/8 successful repairs).</div>
+      <div class="art-meta"><strong>Source:</strong> <i>World Neurosurgery</i> &middot; 20 Nov 2026 <span class="art-tag">Skull Base</span></div>
+      <p class="art-body">Case series (n=8) from Beijing Tiantan Hospital evaluating pedicled temporalis muscle flap reconstruction for recurrent CSF leaks following extended endoscopic endonasal approaches. All Grade 3 leaks were successfully repaired with no recurrence (median follow-up 7.5 months).</p>
+      <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/43064111/" target="_blank" rel="noopener">Original source &#x2197;</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ PAEDIATRIC NS & PERIPHERAL NERVE ═══════════════════ -->
+
+<div class="sec">
+  <div class="sec-head">Paediatric Neurosurgery &amp; Peripheral Nerve <span class="sec-count">2 articles</span></div>
+
+  <div class="pair">
+    <div class="art">
+      <div class="art-head"><h3>CSF Composition as a Predictor of Shunt Performance in Neonatal Post-Haemorrhagic Hydrocephalus</h3></div>
+      <div class="takeaway"><span class="takeaway-label">Takeaway</span> CSF protein and TGF-β levels may help guide optimal timing of permanent shunt placement in neonatal post-haemorrhagic hydrocephalus.</div>
+      <div class="art-meta"><strong>Source:</strong> <i>JNS: Pediatrics</i> &middot; 20 Nov 2026 <span class="art-tag">Hydrocephalus</span></div>
+      <p class="art-body">Analyses CSF biochemical profiles in neonates with PHH as predictors of subsequent shunt malfunction. Identifies specific compositional thresholds associated with early shunt revision, offering a biomarker-guided approach to timing of permanent CSF diversion.</p>
+      <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/43063474/" target="_blank" rel="noopener">Original source &#x2197;</a>
+    </div>
+    <div class="art">
+      <div class="art-head"><h3>Quality of Life in Adolescents and Adults After Brachial Plexus Birth Injury</h3></div>
+      <div class="takeaway"><span class="takeaway-label">Takeaway</span> Adult WHOQOL-BREF scores (mean 63.1) were below normative values; severe functional limitation and limited access to care independently reduced QoL (p&lt;0.05).</div>
+      <div class="art-meta"><strong>Source:</strong> <i>JNS: Pediatrics</i> &middot; 20 Nov 2026 <span class="art-tag">Peripheral Nerve</span></div>
+      <p class="art-body">Cross-sectional study assessing long-term QoL in adolescents and adults following BPBI. The Mancuso scale showed promising construct validity in this population. Long-term follow-up and rehabilitation access are crucial determinants of outcome.</p>
+      <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/43063484/" target="_blank" rel="noopener">Original source &#x2197;</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ NEUROLOGY & COGNITION ═══════════════════════ -->
+
+<div class="sec">
+  <div class="sec-head">Neurology &amp; Cognition <span class="sec-count">3 articles</span></div>
+
+  <div class="art">
+    <div class="art-head"><h3>Hippocampus as a Latent Diffusion Engine for Memory</h3></div>
+    <div class="takeaway"><span class="takeaway-label">Takeaway</span> This computational model may help predict the nature and extent of memory deficits following temporal lobe resection by modelling retrieval as a diffusion process.</div>
+    <div class="art-meta"><strong>Source:</strong> <i>Brain</i> &middot; 18 Nov 2026 <span class="art-tag">Cognitive Neuroscience</span></div>
+    <p class="art-body">Proposes a computational framework modelling the hippocampus as a latent diffusion engine — analogous to generative AI diffusion models — that reconstructs episodic memories from compressed latent representations. The model accounts for memory distortion, false memories, and schema-dependent retrieval, unifying several previously disparate findings in hippocampal physiology.</p>
+    <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/43049192/" target="_blank" rel="noopener">Original source &#x2197;</a>
+  </div>
+
+  <div class="pair">
+    <div class="art">
+      <div class="art-head"><h3>eSMARTER Trial: Digital Delivery of APOE and p-tau217 Alzheimer's Risk Results</h3></div>
+      <div class="takeaway"><span class="takeaway-label">Takeaway</span> Digital biomarker disclosure is feasible but requires structured counselling frameworks as preclinical AD diagnosis becomes routine.</div>
+      <div class="art-meta"><strong>Source:</strong> <i>JAMA Neurology</i> &middot; 18 Nov 2026 <span class="art-tag">Neurodegeneration</span></div>
+      <p class="art-body">Randomised trial evaluating digital disclosure of APOE genotype and plasma p-tau217 biomarker results to cognitively unimpaired individuals. Assesses psychological impact, risk comprehension, and behavioural changes following disclosure.</p>
+      <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/43049195/" target="_blank" rel="noopener">Original source &#x2197;</a>
+    </div>
+    <div class="art">
+      <div class="art-head"><h3>Neural Mechanisms of Fast versus Slow Decision-Making</h3></div>
+      <div class="takeaway"><span class="takeaway-label">Takeaway</span> Single-neuron PFC recordings show fast decisions engage parallel frontal processing while slow decisions recruit sequential dlPFC evidence accumulation — relevant to prognosis after frontal resection.</div>
+      <div class="art-meta"><strong>Source:</strong> <i>Neuron</i> &middot; 19 Nov 2026 <span class="art-tag">Cognitive Neuroscience</span></div>
+      <p class="art-body">Single-neuron recordings in human prefrontal cortex revealing distinct neural population dynamics underlying fast (intuitive) versus slow (deliberative) decision-making. Fast decisions engage parallel processing across frontal networks; slow decisions recruit sequential evidence accumulation in dlPFC.</p>
+      <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/43057232/" target="_blank" rel="noopener">Original source &#x2197;</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ NEURODEGENERATION & GLYMPHATIC ═══════════════ -->
+
+<div class="sec">
+  <div class="sec-head">Neurodegeneration &amp; Glymphatic System <span class="sec-count">4 articles</span></div>
+
+  <div class="art">
+    <div class="art-head"><h3>Cell-Type-Resolved Proteomic Atlas of Alzheimer's Disease</h3></div>
+    <div class="takeaway"><span class="takeaway-label">Takeaway</span> Cell-type-specific proteomic profiling reveals novel drug targets and CSF biomarker candidates not visible in bulk tissue analyses.</div>
+    <div class="art-meta"><strong>Source:</strong> <i>Neuron</i> &middot; 17 Nov 2026 <span class="art-tag">Neurodegeneration</span></div>
+    <p class="art-body">Comprehensive cell-type-resolved proteomic atlas of the Alzheimer's brain, revealing cell-specific protein alterations that distinguish neurodegenerative pathways in neurons, astrocytes, oligodendrocytes, and microglia. The dataset identifies novel therapeutic targets and biomarker candidates not visible in bulk tissue analyses.</p>
+    <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/43044584/" target="_blank" rel="noopener">Original source &#x2197;</a>
+  </div>
+
+  <div class="art">
+    <div class="art-head"><h3>Aging Weakens the Brain's Nighttime CSF Clearance System</h3></div>
+    <div class="takeaway"><span class="takeaway-label">Takeaway</span> Glymphatic dysfunction may underlie iNPH pathophysiology; sleep optimisation could become an adjunct to shunting in age-related hydrocephalus.</div>
+    <div class="art-meta"><strong>Source:</strong> <i>Nature Aging</i> &middot; 18 Nov 2026 <span class="art-tag">Neurophysiology</span></div>
+    <p class="art-body">MIT study demonstrating age-related decline in the brain's sleep-dependent CSF clearance mechanisms. Using advanced flow MRI in older adults, the study shows reduced coupling between slow-wave sleep oscillations and CSF pulsations, resulting in diminished waste clearance. Mechanistically links sleep disruption, aging, and neurodegenerative protein accumulation.</p>
+    <a class="art-link" href="https://doi.org/10.1038/s43587-026-00830-y" target="_blank" rel="noopener">Original source &#x2197;</a>
+  </div>
+
+  <div class="pair">
+    <div class="art">
+      <div class="art-head"><h3>Sleep, Glymphatic Proxies, and ATN Biomarkers in Alzheimer's Disease</h3></div>
+      <div class="takeaway"><span class="takeaway-label">Takeaway</span> Prolonged sleep associated with greater temporal tau burden (β=0.25) and thinner cortex (β=−0.19); white matter free water moderates sleep–ATN associations.</div>
+      <div class="art-meta"><strong>Source:</strong> <i>NeuroImage</i> &middot; 20 Nov 2026 <span class="art-tag">Neuroimaging</span></div>
+      <p class="art-body">Cross-sectional study (n=325) examining sleep characteristics, neuroimaging-derived glymphatic proxies, and ATN biomarkers by PET/MRI. White matter free water consistently moderated the association between sleep duration and ATN biomarkers.</p>
+      <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/43064328/" target="_blank" rel="noopener">Original source &#x2197;</a>
+    </div>
+    <div class="art">
+      <div class="art-head"><h3>ARC Score from Resting-State fMRI Predicts Alzheimer's Before Memory Loss</h3></div>
+      <div class="takeaway"><span class="takeaway-label">Takeaway</span> The ARC fMRI score outperforms amyloid PET alone in predicting AD progression in cognitively normal individuals — a potential non-invasive screening tool.</div>
+      <div class="art-meta"><strong>Source:</strong> <i>Science Advances</i> &middot; 20 Nov 2026 <span class="art-tag">Neuroimaging</span></div>
+      <p class="art-body">Stanford study developing the ARC (Alzheimer's Risk Connectivity) score from resting-state fMRI data, capable of predicting progression to clinical AD in cognitively normal individuals. Could serve as a widely accessible screening tool for preclinical neurodegeneration.</p>
+      <a class="art-link" href="https://doi.org/10.1126/sciadv.ado8225" target="_blank" rel="noopener">Original source &#x2197;</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ NEUROPATHOLOGY ═══════════════════════ -->
+
+<div class="sec">
+  <div class="sec-head">Neuropathology <span class="sec-count">3 articles</span></div>
+
+  <div class="art">
+    <div class="art-head"><h3>Post-Ischaemic Disruptive Sequences: Polymicrogyria, Porencephaly, Hydranencephaly and Associated CNS Pathologies</h3></div>
+    <div class="takeaway"><span class="takeaway-label">Takeaway</span> Two mutually exclusive fetal CNS injury patterns (tegmental vs porencephaly) have direct implications for prenatal counselling and postnatal neurosurgical management.</div>
+    <div class="art-meta"><strong>Source:</strong> <i>Brain Pathology</i> &middot; 20 Nov 2026 <span class="art-tag">Neuropathology</span></div>
+    <p class="art-body">Comprehensive neuropathological study of 46 consecutive fetal autopsies (17–36 weeks GA) with hypoxic-ischaemic disruptive sequences. Identifies two mutually exclusive injury patterns: the tegmental pattern (bilateral symmetrical tegmental injury with spinal cord and thalamic involvement) and the porencephaly pattern (associated with cerebellar injury and remote intracranial haemorrhage). Isolated spinal cord injury was never observed.</p>
+    <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/43065162/" target="_blank" rel="noopener">Original source &#x2197;</a>
+  </div>
+
+  <div class="pair">
+    <div class="art">
+      <div class="art-head"><h3>Glial Reactivity in Dorsal Root Ganglia Across Peripheral Neuropathies</h3></div>
+      <div class="takeaway"><span class="takeaway-label">Takeaway</span> Disease-specific DRG glial activation patterns may guide targeted neuromodulation strategies for refractory neuropathic pain.</div>
+      <div class="art-meta"><strong>Source:</strong> <i>JNEN</i> &middot; 20 Nov 2026 <span class="art-tag">Neuropathology / Pain</span></div>
+      <p class="art-body">Systematic neuropathological study of satellite glial cell and macrophage reactivity in human DRG across diabetic, inflammatory, and chemotherapy-induced peripheral neuropathies. Identifies disease-specific patterns of glial activation and neuronal loss.</p>
+      <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/43062256/" target="_blank" rel="noopener">Original source &#x2197;</a>
+    </div>
+    <div class="art">
+      <div class="art-head"><h3>BT2 Alleviates Neurological Damage in Intracerebral Haemorrhage via BCAA Metabolism</h3></div>
+      <div class="takeaway"><span class="takeaway-label">Takeaway</span> BCAA metabolism represents a novel therapeutic target for secondary brain injury after ICH — BT2 reduces perihematomal oedema and excitotoxic glutamate.</div>
+      <div class="art-meta"><strong>Source:</strong> <i>JNEN</i> &middot; 19 Nov 2026 <span class="art-tag">Neuropathology</span></div>
+      <p class="art-body">Demonstrates that BT2, a branched-chain amino acid metabolism enhancer, reduces perihematomal oedema and neuronal death after experimental ICH by restoring BCAA catabolism and reducing excitotoxic glutamate accumulation.</p>
+      <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/43056621/" target="_blank" rel="noopener">Original source &#x2197;</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ NEUROSCIENCE & NEURAL ENGINEERING ═══════════════ -->
+
+<div class="sec">
+  <div class="sec-head">Neuroscience &amp; Neural Engineering <span class="sec-count">5 articles</span></div>
+
+  <div class="art">
+    <div class="art-head"><h3>Neotenic Expansion of Adult-Born Dentate Granule Cells Encodes Social Memory</h3></div>
+    <div class="takeaway"><span class="takeaway-label">Takeaway</span> Temporal lobe resection planning should consider the dentate gyrus role in social cognition, not only spatial and episodic memory.</div>
+    <div class="art-meta"><strong>Source:</strong> <i>Nature Neuroscience</i> &middot; 18 Nov 2026 <span class="art-tag">Neurogenesis</span></div>
+    <p class="art-body">Demonstrates that adult-born granule cells in the hippocampal dentate gyrus undergo a prolonged developmental programme (neoteny) specifically tuned for encoding social recognition memory. This work significantly advances our understanding of adult hippocampal neurogenesis and its functional specialisation.</p>
+    <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/43052403/" target="_blank" rel="noopener">Original source &#x2197;</a>
+  </div>
+
+  <div class="art">
+    <div class="art-head"><h3>Ancient Retroviral Insertion (PTERV1) and LINC00662 in Human Brain Evolution</h3></div>
+    <div class="takeaway"><span class="takeaway-label">Takeaway</span> Understanding endogenous retroviral elements in cortical development may illuminate mechanisms of cortical malformations and glioma biology.</div>
+    <div class="art-meta"><strong>Source:</strong> <i>Science Advances</i> &middot; 15 Nov 2026 <span class="art-tag">Evolutionary Neuroscience</span></div>
+    <p class="art-body">Lund University group identifies that PTERV1, a retroviral element integrated into primate genomes ~4.5 million years ago, drives expression of the long non-coding RNA LINC00662, which regulates cortical progenitor cell proliferation. This endogenous retroviral co-option may have contributed to human neocortical expansion.</p>
+    <a class="art-link" href="https://doi.org/10.1126/sciadv.adr7175" target="_blank" rel="noopener">Original source &#x2197;</a>
+  </div>
+
+  <div class="art">
+    <div class="art-head"><h3>Spectral Envelopes of Facial Movements for Neural Speech Prosthetics</h3></div>
+    <div class="takeaway"><span class="takeaway-label">Takeaway</span> Facial movement spectral decoding adds a new dimension to speech BCI systems for severely paralysed patients.</div>
+    <div class="art-meta"><strong>Source:</strong> <i>Neuron</i> &middot; 16 Nov 2026 <span class="art-tag">Neural Engineering</span></div>
+    <p class="art-body">Demonstrates that spectral envelopes derived from facial movement kinematics during speech can be reliably decoded from motor cortex neural activity, enabling a novel decoding approach for speech brain-computer interfaces. The method provides complementary information to acoustic and articulatory features, potentially improving speech BCI accuracy for patients with locked-in syndrome.</p>
+    <a class="art-link" href="https://pubmed.ncbi.nlm.nih.gov/43063940/" target="_blank" rel="noopener">Original source &#x2197;</a>
+  </div>
+</div>
+
+<!-- ═══════════════════════ SUMMARY TABLE ═══════════════════════ -->
+
+<div class="tbl-title">Summary Table</div>
+<div class="tbl-wrap">
+  <table class="tbl">
+    <thead><tr><th>#</th><th>Title</th><th>Source</th><th>Date</th><th>Key Finding</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Remibrutinib vs teriflunomide in relapsing MS (REMODEL)</td><td><i>Lancet</i></td><td>21 Nov</td><td>BTK inhibitor superior in two phase III RCTs</td></tr>
+      <tr><td>2</td><td>Anticoagulants vs aspirin in ESUS (IPD meta-analysis)</td><td><i>Lancet Neurol</i></td><td>20 Nov</td><td>No net benefit from empirical anticoagulation</td></tr>
+      <tr><td>3</td><td>Medical imaging and paediatric brain tumour risk</td><td><i>JAMA</i></td><td>19 Nov</td><td>Cumulative CT exposure linked to CNS tumour risk</td></tr>
+      <tr><td>4</td><td>Microglia mediate motor memory decay via myelin phagocytosis</td><td><i>Nat Neurosci</i></td><td>17 Nov</td><td>Active forgetting via microglial myelin pruning</td></tr>
+      <tr><td>5</td><td>Neotenic adult-born granule cells encode social memory</td><td><i>Nat Neurosci</i></td><td>18 Nov</td><td>Dentate gyrus neurogenesis encodes social memory</td></tr>
+      <tr><td>6</td><td>Cell-type-resolved proteomic atlas in Alzheimer's</td><td><i>Neuron</i></td><td>17 Nov</td><td>Cell-specific protein targets in AD identified</td></tr>
+      <tr><td>7</td><td>NLRP3 inhibition preserves microglia after TBI</td><td><i>Cell Rep Med</i></td><td>20 Nov</td><td>NLRP3 blockade is neuroprotective after TBI</td></tr>
+      <tr><td>8</td><td>Classification for intramedullary spinal cord AVMs</td><td><i>JNS</i></td><td>20 Nov</td><td>New angioarchitectural classification proposed</td></tr>
+      <tr><td>9</td><td>CSF composition predicts shunt performance in neonatal PHH</td><td><i>JNS Peds</i></td><td>20 Nov</td><td>CSF protein/TGF-β predict shunt malfunction</td></tr>
+      <tr><td>10</td><td>Novel technique for post-traumatic syringomyelia to medulla</td><td><i>Neurosurgery</i></td><td>19 Nov</td><td>Combined adhesiolysis and drainage approach</td></tr>
+      <tr><td>11</td><td>LLMs predict outcomes after acute ischaemic stroke</td><td><i>Neurosurgery</i></td><td>19 Nov</td><td>LLMs competitive with standard prognostic scores</td></tr>
+      <tr><td>12</td><td>Gait dysfunction in cervical myelopathy (Spine CORe)</td><td><i>JNS Spine</i></td><td>20 Nov</td><td>Quantitative gait correlates with myelopathy grade</td></tr>
+      <tr><td>13</td><td>SIJ fusion implant with S2AI screws reduces SIJ pain (RCT)</td><td><i>JNS Spine</i></td><td>20 Nov</td><td>New SIJ pain 1.1% vs 8.5% (p=0.018)</td></tr>
+      <tr><td>14</td><td>First 3D-printed patient-specific aneurysm clip</td><td><i>World Neurosurg</i></td><td>19 Nov</td><td>First bespoke 3D-printed titanium clip deployed</td></tr>
+      <tr><td>15</td><td>Adaptive replanning in hypofractionated SRS for brain mets</td><td><i>World Neurosurg</i></td><td>20 Nov</td><td>41% show inter-fractional volume reduction</td></tr>
+      <tr><td>16</td><td>Early mortality after GBM surgery</td><td><i>World Neurosurg</i></td><td>18 Nov</td><td>Benchmarking data for perioperative risk</td></tr>
+      <tr><td>17</td><td>GPT-4 vs human adverse event detection (spine surgery)</td><td><i>Neurosurg Pract</i></td><td>20 Nov</td><td>LLMs viable for safety surveillance in registries</td></tr>
+      <tr><td>18</td><td>Decompressive surgery in infants ≤3 years</td><td><i>Childs Nerv Syst</i></td><td>20 Nov</td><td>Distinct considerations for infant craniectomy</td></tr>
+      <tr><td>19</td><td>Vascularized TMF for CSF leak after endonasal surgery</td><td><i>World Neurosurg</i></td><td>20 Nov</td><td>8/8 successful salvage repairs for Grade 3 leaks</td></tr>
+      <tr><td>20</td><td>Quality of life after brachial plexus birth injury</td><td><i>JNS Peds</i></td><td>20 Nov</td><td>Adult QoL below normative (WHOQOL-BREF 63.1)</td></tr>
+      <tr><td>21</td><td>Extended window thrombolysis (4.5–24h) in AIS</td><td><i>JNNP</i></td><td>18 Nov</td><td>First pooled RCT evidence for late-window lysis</td></tr>
+      <tr><td>22</td><td>Cortical-meningeal neuroimmune interactions in migraine</td><td><i>Brain</i></td><td>20 Nov</td><td>CGRP/PACAP feedback loop perpetuates migraine</td></tr>
+      <tr><td>23</td><td>Hippocampus as latent diffusion engine for memory</td><td><i>Brain</i></td><td>18 Nov</td><td>Hippocampal memory modelled as diffusion process</td></tr>
+      <tr><td>24</td><td>eSMARTER: digital delivery of APOE/p-tau217 results</td><td><i>JAMA Neurol</i></td><td>18 Nov</td><td>Digital biomarker disclosure feasible but needs counselling</td></tr>
+      <tr><td>25</td><td>Genetically predicted MRI phenotypes and MS risk</td><td><i>Ann Neurol</i></td><td>17 Nov</td><td>Brain endophenotypes causally linked to MS risk</td></tr>
+      <tr><td>26</td><td>ERN EURO-NMD expert opinion on new MG biologics</td><td><i>Brain</i></td><td>19 Nov</td><td>Delphi consensus on complement/FcRn blockers in MG</td></tr>
+      <tr><td>27</td><td>Post-op SWI lesion resolution after flow diverter</td><td><i>AJNR</i></td><td>20 Nov</td><td>Many post-FD SWI lesions resolve spontaneously</td></tr>
+      <tr><td>28</td><td>AI-assisted longitudinal MRI in MS</td><td><i>Neuroradiology</i></td><td>20 Nov</td><td>High concordance with expert neuroradiologists</td></tr>
+      <tr><td>29</td><td>2026 AHA/ASA Stroke Guidelines for radiologists</td><td><i>AJNR</i></td><td>19 Nov</td><td>Updated imaging criteria for thrombectomy</td></tr>
+      <tr><td>30</td><td>Sleep, glymphatic proxies, and ATN biomarkers in AD</td><td><i>NeuroImage</i></td><td>20 Nov</td><td>Sleep duration linked to tau burden (β=0.25)</td></tr>
+      <tr><td>31</td><td>Glial reactivity in DRG across peripheral neuropathies</td><td><i>JNEN</i></td><td>20 Nov</td><td>Disease-specific DRG glial activation patterns</td></tr>
+      <tr><td>32</td><td>BT2 alleviates ICH damage via BCAA metabolism</td><td><i>JNEN</i></td><td>19 Nov</td><td>BCAA pathway is a novel ICH neuroprotection target</td></tr>
+      <tr><td>33</td><td>Post-ischaemic disruptive sequences: PMG, porencephaly</td><td><i>Brain Pathol</i></td><td>20 Nov</td><td>Two exclusive fetal CNS injury patterns identified</td></tr>
+      <tr><td>34</td><td>Aging weakens nighttime CSF clearance</td><td><i>Nat Aging</i></td><td>18 Nov</td><td>Slow-wave/CSF coupling declines with age</td></tr>
+      <tr><td>35</td><td>Ancient retrovirus PTERV1 in human brain evolution</td><td><i>Sci Adv</i></td><td>15 Nov</td><td>Endogenous retrovirus drives cortical expansion</td></tr>
+      <tr><td>36</td><td>ARC fMRI score predicts Alzheimer's before memory loss</td><td><i>Sci Adv</i></td><td>20 Nov</td><td>Non-invasive fMRI score outperforms amyloid PET</td></tr>
+      <tr><td>37</td><td>Spectral envelopes of facial movements for speech BCIs</td><td><i>Neuron</i></td><td>16 Nov</td><td>Facial kinematics decoded from motor cortex</td></tr>
+      <tr><td>38</td><td>Neural mechanisms of fast vs slow decision-making</td><td><i>Neuron</i></td><td>19 Nov</td><td>Parallel vs sequential PFC dynamics by speed</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<footer class="foot">
+  <p><strong>Supervising Curator:</strong> G Narenthiran FEBNS FRCS(SN) &middot; g_narenthiran@hotmail.com</p>
+  <p>Prepared for research awareness &middot; Always consult original publications and authoritative guidance</p>
+</footer>
+
+</div>
