@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly Neuro Research Briefing — 19 December 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+:root {
+  --bg: #ffffff;
+  --bg-mast: #2c2825;
+  --bg-title: #f5f5f5;
+  --fg: #1a1a1a;
+  --fg-2: #333333;
+  --fg-3: #666666;
+  --fg-4: #999999;
+  --red: #9e2a1e;
+  --teal: #1a6b5a;
+  --blue: #2b5a8c;
+  --rule: #d4d4d4;
+  --rule-dark: #1a1a1a;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+  -webkit-font-smoothing: antialiased;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 0 56px; }
+
+.mast {
+  background: var(--bg-mast);
+  color: #f0ece4;
+  padding: 36px 28px 32px;
+  margin: 0 -16px 32px;
+  border-radius: 0 0 6px 6px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.mast-text { flex: 1; min-width: 0; }
+.mast-logo { flex-shrink: 0; width: 80px; height: 100px; opacity: 0.7; }
+@media (min-width: 760px) {
+  .mast { margin-left: -28px; margin-right: -28px; padding: 40px 36px 34px; }
+  .mast-logo { width: 90px; height: 112px; }
+}
+@media (max-width: 500px) {
+  .mast-logo { width: 60px; height: 75px; }
+}
+.mast-over {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #c8a882;
+  margin-bottom: 12px;
+}
+.mast h1 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: clamp(24px, 4.2vw, 32px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #f0ece4;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+.mast-sub {
+  font-size: 14.5px;
+  font-weight: 300;
+  color: #bbb5a8;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+.mast-byline {
+  font-size: 13px;
+  color: #a09888;
+  line-height: 1.5;
+}
+.mast-byline strong { font-weight: 600; color: #d0cab8; }
+
+.ed-note {
+  border-left: 3px solid var(--teal);
+  padding: 14px 20px;
+  margin-bottom: 28px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--fg-3);
+}
+.ed-note strong { font-weight: 600; color: var(--teal); }
+
+.lead {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.72;
+  color: var(--fg-2);
+  margin-bottom: 28px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--rule);
+}
+.lead em { font-style: italic; }
+
+.toc {
+  padding: 0 0 18px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--rule);
+}
+.toc-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  margin-bottom: 12px;
+}
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 5px 24px;
+}
+.toc-item {
+  font-size: 13px;
+  color: var(--fg-2);
+  padding: 2px 0;
+}
+.toc-item span {
+  color: var(--fg-4);
+  font-size: 11px;
+  margin-left: 4px;
+}
+
+.featured { margin-bottom: 36px; }
+.featured-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 20px;
+}
+
+.art-head {
+  background: var(--bg-title);
+  padding: 16px 20px 14px;
+  border-radius: 4px 4px 0 0;
+}
+.art-head h2, .art-head h3 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--teal);
+  letter-spacing: -0.01em;
+}
+.art-head h2 { font-size: 21px; }
+.art-head h3 { font-size: 18px; font-weight: 600; }
+
+.takeaway {
+  border-left: 3px solid var(--teal);
+  padding: 8px 16px;
+  margin: 12px 0;
+  font-size: 13.5px;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--fg-2);
+}
+.takeaway-label {
+  font-size: 9px;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--fg-4);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.art {
+  padding-bottom: 28px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--rule);
+}
+.art:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.art-meta {
+  font-size: 12.5px;
+  color: var(--fg-3);
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+.art-meta strong { font-weight: 600; color: var(--fg-2); }
+.art-meta i { font-style: italic; color: var(--fg-2); }
+.art-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--teal);
+  background: transparent;
+  border: 1px solid var(--teal);
+  border-radius: 3px;
+  padding: 1px 6px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.art-body {
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: var(--fg-2);
+}
+.art-link {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--blue);
+  text-decoration: none;
+  margin-top: 8px;
+}
+.art-link:hover { text-decoration: underline; }
+
+.sec { margin-bottom: 36px; }
+.sec-head {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--rule-dark);
+  margin-bottom: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.sec-count {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--fg-4);
+}
+
+@media (min-width: 600px) {
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 24px;
+  }
+  .pair .art {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 28px;
+  }
+  .pair .art:nth-child(odd) {
+    border-right: 1px solid var(--rule);
+    padding-right: 24px;
+  }
+  .pair .art-head h3 { font-size: 16px; }
+}
+
+.tbl-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--rule-dark);
+  margin-bottom: 16px;
+  margin-top: 40px;
+}
+.tbl-wrap { overflow-x: auto; }
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.tbl thead th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 10.5px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--bg-mast);
+  padding: 8px 10px;
+  white-space: nowrap;
+}
+.tbl thead th:first-child { border-radius: 4px 0 0 0; }
+.tbl thead th:last-child { border-radius: 0 4px 0 0; }
+.tbl tbody td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--fg-2);
+  vertical-align: top;
+}
+.tbl td:first-child { color: var(--fg-4); width: 28px; text-align: right; padding-right: 12px; }
+.tbl td:nth-child(2) { font-weight: 600; color: var(--fg); min-width: 160px; }
+.tbl i { font-style: italic; }
+
+.foot {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 2px solid var(--rule-dark);
+  font-size: 12px;
+  color: var(--fg-3);
+  line-height: 1.7;
+  text-align: center;
+}
+.foot p { margin-bottom: 6px; }
+.foot strong { font-weight: 600; color: var(--fg-2); }
+
+@media (max-width: 500px) {
+  .mast { padding: 28px 20px 24px; }
+  .mast h1 { font-size: 24px; }
+  .lead { font-size: 15.5px; }
+  .art-head { padding: 12px 16px 10px; }
+  .art-head h2 { font-size: 18px; }
+  .toc-grid { grid-template-columns: 1fr; }
+}
+
+@media print {
+  @page { size: A4; margin: 13mm; }
+  body { padding: 0; }
+  .mast { margin: 0 0 24px; border-radius: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .art, .tbl tr, .takeaway { break-inside: avoid; page-break-inside: avoid; }
+  .art-head { break-after: avoid; }
+  .sec-head, .tbl-title, .toc-title { break-after: avoid; }
+  .toc { break-inside: avoid; }
+  .tbl thead th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="mast">
+  <div class="mast-text">
+    <div class="mast-over">Weekly Research Briefing &middot; 19 December 2026</div>
+    <h1>Neurosurgery, Neurology, Neuroscience, Neuropathology &amp; Neuroradiology</h1>
+    <div class="mast-sub">Research highlights across clinical practice, neuroscience, neuropathology, neuroimaging and translational medicine</div>
+    <div class="mast-byline"><strong>Supervising Curator:</strong> G Narenthiran FEBNS FRCS(SN) &middot; g_narenthiran@hotmail.com</div>
+  </div>
+  <svg class="mast-logo" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#c8a882" stroke-linecap="round" stroke-linejoin="round"><!-- TOP: Root arborisation = brain (dome shape) --><path d="M50,55 L50,38" stroke-width="1.8"/><!-- Left hemisphere --><path d="M50,52 C40,46 24,38 12,28 C6,23 2,18 2,12" stroke-width="1.4"/><path d="M32,42 C22,36 12,28 6,20 C2,14 0,10 0,6" stroke-width="0.9"/><path d="M24,38 C16,32 8,24 4,16 C2,12 2,8 4,4" stroke-width="0.7"/><path d="M12,28 C8,22 4,16 2,10" stroke-width="0.7"/><path d="M12,28 C6,26 2,22 0,16" stroke-width="0.55"/><path d="M6,20 C2,16 0,12 0,8" stroke-width="0.5"/><path d="M6,20 C4,14 2,8 2,4" stroke-width="0.45"/><path d="M2,12 C0,8 0,4 2,2" stroke-width="0.4"/><path d="M4,16 C2,10 2,6 4,2" stroke-width="0.35"/><path d="M0,6 C0,4 2,2 4,0" stroke-width="0.35"/><path d="M0,16 C0,12 0,8 0,4" stroke-width="0.35"/><path d="M4,4 C6,2 8,0 10,0" stroke-width="0.3"/><path d="M0,8 C0,4 0,2 2,0" stroke-width="0.3"/><path d="M50,50 C42,44 28,36 16,26 C10,20 6,14 6,8" stroke-width="1.1"/><path d="M28,36 C20,30 12,22 8,14 C6,10 6,6 8,2" stroke-width="0.7"/><path d="M20,30 C14,24 8,18 6,12 C4,8 4,4 6,2" stroke-width="0.55"/><path d="M16,26 C12,20 8,14 6,8" stroke-width="0.5"/><path d="M8,14 C6,10 6,6 8,2" stroke-width="0.4"/><path d="M6,8 C4,4 6,2 8,0" stroke-width="0.35"/><path d="M8,2 C10,0 12,0 14,0" stroke-width="0.3"/><path d="M50,48 C44,42 34,32 24,22 C18,16 14,10 14,4" stroke-width="0.9"/><path d="M34,32 C26,26 18,18 14,10 C12,6 12,2 14,0" stroke-width="0.6"/><path d="M24,22 C20,16 16,10 14,4" stroke-width="0.5"/><path d="M18,18 C16,12 14,8 16,4" stroke-width="0.4"/><path d="M14,10 C12,6 14,2 16,0" stroke-width="0.35"/><path d="M14,4 C14,2 16,0 18,0" stroke-width="0.3"/><path d="M50,44 C46,36 38,26 30,16 C26,10 22,6 22,2" stroke-width="0.7"/><path d="M38,26 C34,20 28,12 24,6 C22,2 24,0 26,0" stroke-width="0.5"/><path d="M30,16 C28,10 26,6 26,2" stroke-width="0.4"/><path d="M22,2 C22,0 24,0 26,0" stroke-width="0.3"/><!-- Central roots --><path d="M50,38 C48,28 44,18 40,8 C38,4 36,2 36,0" stroke-width="0.6"/><path d="M50,38 C52,28 56,18 60,8 C62,4 64,2 64,0" stroke-width="0.6"/><path d="M50,38 C50,26 50,14 50,4 C50,2 50,0 50,0" stroke-width="0.65"/><path d="M50,38 C46,26 42,14 38,6 C36,2 34,0 32,0" stroke-width="0.5"/><path d="M50,38 C54,26 58,14 62,6 C64,2 66,0 68,0" stroke-width="0.5"/><path d="M40,8 C38,4 38,0 40,0" stroke-width="0.3"/><path d="M60,8 C62,4 62,0 60,0" stroke-width="0.3"/><path d="M50,4 C48,0 46,0 44,0" stroke-width="0.3"/><path d="M50,4 C52,0 54,0 56,0" stroke-width="0.3"/><!-- Right hemisphere --><path d="M50,52 C60,46 76,38 88,28 C94,23 98,18 98,12" stroke-width="1.4"/><path d="M68,42 C78,36 88,28 94,20 C98,14 100,10 100,6" stroke-width="0.9"/><path d="M76,38 C84,32 92,24 96,16 C98,12 98,8 96,4" stroke-width="0.7"/><path d="M88,28 C92,22 96,16 98,10" stroke-width="0.7"/><path d="M88,28 C94,26 98,22 100,16" stroke-width="0.55"/><path d="M94,20 C98,16 100,12 100,8" stroke-width="0.5"/><path d="M94,20 C96,14 98,8 98,4" stroke-width="0.45"/><path d="M98,12 C100,8 100,4 98,2" stroke-width="0.4"/><path d="M96,16 C98,10 98,6 96,2" stroke-width="0.35"/><path d="M100,6 C100,4 98,2 96,0" stroke-width="0.35"/><path d="M100,16 C100,12 100,8 100,4" stroke-width="0.35"/><path d="M96,4 C94,2 92,0 90,0" stroke-width="0.3"/><path d="M100,8 C100,4 100,2 98,0" stroke-width="0.3"/><path d="M50,50 C58,44 72,36 84,26 C90,20 94,14 94,8" stroke-width="1.1"/><path d="M72,36 C80,30 88,22 92,14 C94,10 94,6 92,2" stroke-width="0.7"/><path d="M80,30 C86,24 92,18 94,12 C96,8 96,4 94,2" stroke-width="0.55"/><path d="M84,26 C88,20 92,14 94,8" stroke-width="0.5"/><path d="M92,14 C94,10 94,6 92,2" stroke-width="0.4"/><path d="M94,8 C96,4 94,2 92,0" stroke-width="0.35"/><path d="M92,2 C90,0 88,0 86,0" stroke-width="0.3"/><path d="M50,48 C56,42 66,32 76,22 C82,16 86,10 86,4" stroke-width="0.9"/><path d="M66,32 C74,26 82,18 86,10 C88,6 88,2 86,0" stroke-width="0.6"/><path d="M76,22 C80,16 84,10 86,4" stroke-width="0.5"/><path d="M82,18 C84,12 86,8 84,4" stroke-width="0.4"/><path d="M86,10 C88,6 86,2 84,0" stroke-width="0.35"/><path d="M86,4 C86,2 84,0 82,0" stroke-width="0.3"/><path d="M50,44 C54,36 62,26 70,16 C74,10 78,6 78,2" stroke-width="0.7"/><path d="M62,26 C66,20 72,12 76,6 C78,2 76,0 74,0" stroke-width="0.5"/><path d="M70,16 C72,10 74,6 74,2" stroke-width="0.4"/><path d="M78,2 C78,0 76,0 74,0" stroke-width="0.3"/><!-- TRUNK --><path d="M50,55 L50,95" stroke-width="2.8"/><!-- SNAKE --><path d="M55,90 C64,88 66,82 60,78 C52,74 42,76 40,70 C38,64 48,60 56,62 C64,64 66,58 62,54 C58,50 48,52 46,56" stroke-width="2"/><path d="M46,56 C42,58 36,56 36,52 C36,48 42,47 46,50" stroke-width="1.8"/><circle cx="39" cy="52" r="0.9" fill="#c8a882"/><path d="M36,52 L31,50 M36,52 L31,54" stroke-width="0.7"/><!-- BOTTOM: Branches with leaves = peripheral nerves --><path d="M50,95 C42,102 28,112 16,120" stroke-width="1.5"/><path d="M50,95 C58,102 72,112 84,120" stroke-width="1.5"/><path d="M50,90 C44,96 34,104 24,112" stroke-width="1.0"/><path d="M50,90 C56,96 66,104 76,112" stroke-width="1.0"/><path d="M50,85 C46,90 40,96 34,102" stroke-width="0.7"/><path d="M50,85 C54,90 60,96 66,102" stroke-width="0.7"/><path d="M16,120 C12,124 8,130 4,136" stroke-width="0.9"/><path d="M16,120 C14,126 10,132 6,138" stroke-width="0.7"/><path d="M84,120 C88,124 92,130 96,136" stroke-width="0.9"/><path d="M84,120 C86,126 90,132 94,138" stroke-width="0.7"/><path d="M24,112 C20,116 14,122 10,128" stroke-width="0.6"/><path d="M76,112 C80,116 86,122 90,128" stroke-width="0.6"/><path d="M34,102 C30,106 24,112 20,118" stroke-width="0.5"/><path d="M66,102 C70,106 76,112 80,118" stroke-width="0.5"/><!-- Cauda equina --><path d="M50,95 C50,106 50,118 50,130" stroke-width="1.0"/><path d="M50,130 C48,134 46,138 44,140" stroke-width="0.5"/><path d="M50,130 C52,134 54,138 56,140" stroke-width="0.5"/><path d="M50,130 C50,136 50,140 50,140" stroke-width="0.45"/><!-- Leaf nerve terminals --><g fill="#c8a882" stroke="none" opacity="0.35"><ellipse cx="4" cy="137" rx="2.5" ry="1.3" transform="rotate(-70 4 137)"/><ellipse cx="96" cy="137" rx="2.5" ry="1.3" transform="rotate(70 96 137)"/><ellipse cx="6" cy="139" rx="2" ry="1" transform="rotate(-60 6 139)"/><ellipse cx="94" cy="139" rx="2" ry="1" transform="rotate(60 94 139)"/><ellipse cx="10" cy="129" rx="2" ry="1" transform="rotate(-50 10 129)"/><ellipse cx="90" cy="129" rx="2" ry="1" transform="rotate(50 90 129)"/><ellipse cx="20" cy="119" rx="1.8" ry="1" transform="rotate(-40 20 119)"/><ellipse cx="80" cy="119" rx="1.8" ry="1" transform="rotate(40 80 119)"/><ellipse cx="44" cy="140" rx="1.5" ry="0.8"/><ellipse cx="56" cy="140" rx="1.5" ry="0.8"/><ellipse cx="50" cy="140" rx="1.2" ry="0.8"/></g></g></svg>
+</header>
+<div class="ed-note"><strong>Editorial note:</strong> This briefing was collated with the assistance of AI. It is for information only and is not medical advice. AI-generated summaries may omit context or contain errors; please consult and verify each linked original source before relying on any finding.</div>
+<p class="lead">This week's lead is a neurosurgically delivered gene therapy: in <em>The Lancet Neurology</em>, the 3-year pooled phase 1/2 analysis of intrastriatal AMT-130 for Huntington's disease showed cUHDRS decline of −0.38 versus −1.52 in 940 matched Enroll-HD controls (difference 1.14, 95% CI 0.38–1.90) — the strongest disease-modification signal yet, albeit against external controls. Factor XIa inhibition proved not to be a class effect, as milvexian's 12,523-patient LIBREXIA Stroke trial missed its primary endpoint weeks after asundexian's approval. <em>Nature</em> released a single-neuron wiring atlas of more than 25,000 reconstructed mouse neurons, and <em>PNAS</em> reported the first non-invasive ultrasound modulation of a human white matter tract. For the operating surgeon, a 42-centre <em>Neurosurgery</em> study of 7,594 meningiomas found that finer location labels add nothing to recurrence prediction, <em>Spine</em> showed that 47% of neurological responders after cervical myelopathy surgery feel no physical recovery, and <em>JNIS</em> warned that 69% of real-world MMA-embolisation patients would have been excluded from every landmark trial — alongside a new SNIS guideline on unruptured aneurysms and a <em>Neuro-Oncology</em> proposal for a CNS-BCOR tumour family.</p>
+<div class="toc">
+  <div class="toc-title">In This Issue &middot; 58 Articles</div>
+  <div class="toc-grid">
+    <div class="toc-item">Featured <span>3</span></div>
+    <div class="toc-item">Brain Tumours &amp; Skull Base <span>9</span></div>
+    <div class="toc-item">Paediatric Neurosurgery &amp; Hydrocephalus <span>3</span></div>
+    <div class="toc-item">Spine &amp; Peripheral Nerve Surgery <span>6</span></div>
+    <div class="toc-item">Head Injury &amp; Chronic Subdural Haematoma <span>5</span></div>
+    <div class="toc-item">Cerebrovascular &amp; Neurointervention <span>2</span></div>
+    <div class="toc-item">Neurology <span>7</span></div>
+    <div class="toc-item">Neuroscience <span>10</span></div>
+    <div class="toc-item">Neuropathology <span>6</span></div>
+    <div class="toc-item">Neuroradiology <span>7</span></div>
+  </div>
+</div>
+<div class="featured">
+  <div class="featured-label">Featured This Week</div>
+<div class="art">
+  <div class="art-head"><h2>Ifezuntirgene inilparvovec (AMT-130) for Huntington&#x27;s disease: 3-year pooled phase 1/2 analysis vs external controls</h2></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> The strongest disease-modification signal yet in HD — but external-control design precludes causal inference; neurosurgical delivery will be central if phase 3 confirms.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>The Lancet Neurology</i> &middot; 14 Dec 2026 <span class="art-tag">Neurology / Functional</span></div>
+  <p class="art-body">Bilateral MRI-guided intrastriatal AAV5-miHTT infusion in early manifest HD (US sham-controlled + EU open-label). High-dose recipients declined less on cUHDRS over 3 years than 940 propensity-matched Enroll-HD controls (−0.38 vs −1.52; difference 1.14, 95% CI 0.38–1.90; p = 0.0033) and on TFC (difference 0.53, 0.04–1.01); SDMT narrowly missed (p = 0.057). Four high-dose CNS-inflammation SAEs resolved. A phase 3 RCT is planned.</p>
+  <a class="art-link" href="https://doi.org/10.1016/S1474-4422(26" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+<div class="art">
+  <div class="art-head"><h2>The neuronal circuit architecture of mouse brains: &gt;25,000 single-neuron reconstructions (BICCN)</h2></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> A foundational open resource for circuit-level targeting in neuromodulation and for interpreting lesion and tract-based surgical anatomy.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Nature</i> &middot; 16 Dec 2026 <span class="art-tag">Neuroscience</span></div>
+  <p class="art-body">CSHL-led BRAIN Initiative consortium released &gt;25,000 whole-brain single-neuron reconstructions (10,000 manually reviewed, ~100 regions), an order of magnitude finer than prior mesoscale connectomes, refining regional boundaries and long-range projection motifs; part of a Nature package with companion atlases.</p>
+  <a class="art-link" href="https://doi.org/10.1038/s41586-026-11381-y" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+<div class="art">
+  <div class="art-head"><h2>LIBREXIA Stroke: milvexian misses primary endpoint for secondary stroke prevention</h2></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Factor XIa inhibition is not a class effect in secondary stroke prevention — await full data before extrapolating from asundexian.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>HCPLive (BMS/J&amp;J topline release)</i> &middot; 14 Dec 2026 <span class="art-tag">Stroke</span></div>
+  <p class="art-body">Phase 3 RCT of 12,523 patients randomised within 48 h of non-cardioembolic ischaemic stroke or high-risk TIA to milvexian 25 mg bd or placebo on top of SAPT/DAPT. Ischaemic stroke was numerically reduced but superiority was not established; no excess major bleeding. Effect sizes not yet released. Contrasts with asundexian (OCEANIC-STROKE; 26% RRR), FDA-approved in November.</p>
+  <a class="art-link" href="https://www.hcplive.com/view/milvexian-fails-to-reduce-recurrent-stroke-phase-3-librexia-stroke-trial" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+</div>
+<div class="sec">
+  <div class="sec-head">Brain Tumours &amp; Skull Base <span class="sec-count">9 articles</span></div>
+<div class="art">
+  <div class="art-head"><h3>Applied Terminology for intracranial meningioma location: harmonising real-world nomenclature (42-centre, 7,594 patients)</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Adopt a harmonised location vocabulary for registries, but do not expect finer anatomical subdivision to add prognostic value beyond grade and extent of resection.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Neurosurgery</i> &middot; 17 Dec 2026 <span class="art-tag">Neuro-oncology</span></div>
+  <p class="art-body">International cohort of 7,594 operated primary meningiomas (42 centres, 1989–2019): 62 distinct real-world location descriptors were harmonised into 20 anatomically distinct sites. Existing location classifications aligned only partially. In 2,561 GTR WHO-1/2 tumours, greater anatomical granularity did not improve 5- or 10-year recurrence prediction (IPCW-logistic AUC) beyond established covariates; intraventricular and lateral anterior-fossa tumours were the most distinct clusters on PCA.</p>
+  <a class="art-link" href="https://doi.org/10.1227/neu.0000000000004313" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+<div class="pair">
+<div class="art">
+  <div class="art-head"><h3>The limits of stalk effect: sex-based differences in prolactin in non-functioning pituitary adenomas</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> In a man with a macroadenoma, prolactin &gt;~50 ng/mL should raise suspicion of prolactinoma rather than stalk effect; sex-agnostic thresholds may mislead (prospective validation pending).</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Neurosurgery</i> &middot; 17 Dec 2026 <span class="art-tag">Neuro-oncology</span></div>
+  <p class="art-body">Multi-institutional cohort of 786 pathology-confirmed NFPAs. Women had higher prolactin (median 25.1 vs 15.1 ng/mL) despite smaller tumours, and higher volume-normalised prolactin even after menopause. The 95th percentile of stalk-effect hyperprolactinaemia was 108 ng/mL in women but only 48 ng/mL in men (95% CI 43–55).</p>
+  <a class="art-link" href="https://doi.org/10.1227/neu.0000000000004325" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+<div class="art">
+  <div class="art-head"><h3>Endoscopic endonasal surgery for clival chordomas: 20-year single-centre experience</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> First-surgery maximal resection remains the dominant modifiable prognostic factor in clival chordoma; Ki-67 adds useful risk stratification.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Journal of Neuro-Oncology</i> &middot; 15 Dec 2026 <span class="art-tag">Neuro-oncology</span></div>
+  <p class="art-body">89 patients (2005–2025), median follow-up 76 months. Maximal resection in 61.8%, more likely for superior–middle clival, median and extradural tumours. 5-year OS 70.3% and radiological PFS 40.8%. STR and higher Ki-67 independently predicted worse OS; STR, recurrent disease and Ki-67 predicted worse rPFS.</p>
+  <a class="art-link" href="https://doi.org/10.1007/s11060-026-05902-y" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+</div>
+<div class="pair">
+<div class="art">
+  <div class="art-head"><h3>Management outcomes of facial nerve schwannomas: SRS vs open resection vs observation</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> SRS offers durable control with nerve preservation for appropriately sized FNS; baseline facial function, not modality, drives final facial outcome.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Journal of Neuro-Oncology</i> &middot; 14 Dec 2026 <span class="art-tag">Neuro-oncology</span></div>
+  <p class="art-body">85 patients over 33 years (SRS 16, surgery 35, observation 34). 15-year local control 100%, 80% and 74.9% respectively (log-rank p = 0.379). Treatment modality did not predict CN VII outcome; combined intra/extracranial extension and baseline facial weakness did.</p>
+  <a class="art-link" href="https://doi.org/10.1007/s11060-026-05901-z" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+<div class="art">
+  <div class="art-head"><h3>Human vs large-language-model interpretation of Simpson grade after meningioma resection</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Retrospective Simpson grades are unreliable research data — record the grade prospectively at surgery or use imaging-based extent-of-resection measures.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Journal of Neuro-Oncology</i> &middot; 15 Dec 2026 <span class="art-tag">Neuro-oncology</span></div>
+  <p class="art-body">825 resections. Retrospective report-based Simpson grading showed only moderate inter-rater agreement (κ = 0.46; 37.9% discordant), and only 7.6% of reports contained a surgeon-documented grade. A rule-constrained LLM pipeline did no better (κ = 0.43 vs humans; κ = 0.50 vs prospective intra-operative grade).</p>
+  <a class="art-link" href="https://doi.org/10.1007/s11060-026-05909-5" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+</div>
+<div class="pair">
+<div class="art">
+  <div class="art-head"><h3>CNS solitary fibrous tumours: WHO CNS5 grading vs a CNS-adapted soft-tissue risk model (multicentre)</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> WHO CNS5 grade remains adequate; add age and MRI diameter when counselling and planning long-term surveillance for SFT.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Journal of Neuro-Oncology</i> &middot; 12 Dec 2026 <span class="art-tag">Neuro-oncology</span></div>
+  <p class="art-body">60 patients, median follow-up 105.5 months; composite progression 56.7%. Age &gt;58 (HR 2.59), diameter (HR 1.25 per 10 mm) and ≥2 mitoses/mm² (HR 3.71) were independent predictors. The adapted model&#x27;s C-index (0.677) was not significantly better than WHO grading (0.649; ΔC 0.028, 95% CI −0.045 to 0.097).</p>
+  <a class="art-link" href="https://doi.org/10.1007/s11060-026-05908-6" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+<div class="art">
+  <div class="art-head"><h3>Five-year prospective study of cognition after radiation to the hippocampus and other brain regions in adult primary brain tumours</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Supports dominant-hemisphere hippocampal/temporal dose constraints in long-survivor tumour radiotherapy planning.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Neuro-Oncology</i> &middot; 12 Dec 2026 <span class="art-tag">Neuro-oncology</span></div>
+  <p class="art-body">65 Danish patients with non-glioblastoma tumours tested at baseline and up to 5 years. Overall trajectories were stable, but higher mean dose to the left hippocampus (β −0.35, 95% CI −0.60 to −0.10) and left temporal lobe (β −0.38) predicted worse Hopkins Verbal Learning Test change.</p>
+  <a class="art-link" href="https://doi.org/10.1093/neuonc/noag313" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+</div>
+<div class="pair">
+<div class="art">
+  <div class="art-head"><h3>Standalone embolisation of intracranial meningiomas: evidence and technique</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> A niche option for patients unfit for or declining surgery/radiotherapy — prospective data on durability are still lacking.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Journal of NeuroInterventional Surgery</i> &middot; 15 Dec 2026 <span class="art-tag">Neuro-oncology</span></div>
+  <p class="art-body">Technical review integrating literature with 75 patients treated by embolisation alone (of 168 embolisations, 2016–2025). Best published multicentre series reports 81.7% median volume reduction at 12 months. EVOH used in 88%; peritumoral oedema was the commonest adverse event (13.3%). Dural-supplied tumours with limited pial supply are the best candidates.</p>
+  <a class="art-link" href="https://doi.org/10.1136/jnis-2026-025985" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+<div class="art">
+  <div class="art-head"><h3>Reappraising intraparenchymal and intraventricular schwannomas: 158 cases</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Consider this rare entity in a young patient with a cystic-solid enhancing parenchymal lesion — GTR is usually curative.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>World Neurosurgery</i> &middot; 18 Dec 2026 <span class="art-tag">Neuro-oncology</span></div>
+  <p class="art-body">16 institutional cases plus 142 from the literature. Headache and seizures predominate; most are intraparenchymal and mixed solid–cystic. GTR was achieved in 90% of published cases, with recurrence in only 1.2% of evaluable patients.</p>
+  <a class="art-link" href="https://doi.org/10.1016/j.wneu.2026.125605" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+</div>
+</div>
+<div class="sec">
+  <div class="sec-head">Paediatric Neurosurgery &amp; Hydrocephalus <span class="sec-count">3 articles</span></div>
+<div class="art">
+  <div class="art-head"><h3>Shunt dependency and neurodevelopmental outcomes in infants with low-grade glioma (HIT-LOGGIC registry)</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> One in three infant LGG patients will need a shunt, carrying neurodevelopmental cost — anticipate ascites and consider early VA conversion.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Journal of Neuro-Oncology</i> &middot; 14 Dec 2026 <span class="art-tag">Paediatric</span></div>
+  <p class="art-body">174 infants diagnosed &lt;2 years: 35.6% had ventriculomegaly at diagnosis and 32.8% became shunt-dependent (median age at shunt 10 months). Each additional month of age reduced shunt odds by 7.4% (OR 0.926, 95% CI 0.858–0.999). Shunt dependency associated with special needs at follow-up (p = 0.001); 10.5% developed shunt ascites, linked to higher mortality and mostly managed by VA conversion.</p>
+  <a class="art-link" href="https://doi.org/10.1007/s11060-026-05906-8" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+<div class="pair">
+<div class="art">
+  <div class="art-head"><h3>Origins of raised intracranial pressure in FGFR2-related craniosynostoses</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> In syndromic craniosynostosis, image the foramen magnum and jugular foramina — venous outflow obstruction and posterior fossa constraint, not vault restriction alone, drive raised ICP.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Neurosurgery</i> &middot; 17 Dec 2026 <span class="art-tag">Paediatric</span></div>
+  <p class="art-body">Necker series of 56 Crouzon/Pfeiffer/Apert patients plus 36 controls with volumetric CT/MRI. 77% had raised ICP, 46% tonsillar herniation. Foramen magnum stenosis was most strongly associated with raised ICP (p = 0.008), amplified by left jugular foramen stenosis and small posterior fossa; cysteine changes and Ala391Glu variants were genotypic risk factors.</p>
+  <a class="art-link" href="https://doi.org/10.1227/neu.0000000000004312" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+<div class="art">
+  <div class="art-head"><h3>Salvage boron neutron capture therapy plus bevacizumab for recurrent DIPG</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Hypothesis-generating survival signal for BNCT in recurrent H3 K27-altered DIPG; small, non-randomised and confounded — trial needed.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Journal of Neuro-Oncology</i> &middot; 15 Dec 2026 <span class="art-tag">Paediatric</span></div>
+  <p class="art-body">Retrospective comparison of 18 BNCT (L-BPA) + same-day low-dose bevacizumab vs 16 conventional salvage patients. KM median OS 256 vs 104 days (HR 0.19, 95% CI 0.07–0.50; multivariable HR 0.21), with no PFS difference (76 vs 75 days).</p>
+  <a class="art-link" href="https://doi.org/10.1007/s11060-026-05911-x" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+</div>
+</div>
+<div class="sec">
+  <div class="sec-head">Spine &amp; Peripheral Nerve Surgery <span class="sec-count">6 articles</span></div>
+<div class="pair">
+<div class="art">
+  <div class="art-head"><h3>Neurological recovery does not ensure patient-reported physical recovery after surgery for degenerative cervical myelopathy</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Counsel DCM patients that JOA recovery and felt physical recovery are distinct — earlier surgery may favour both.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Spine</i> &middot; 14 Dec 2026 <span class="art-tag">Spine / Nerve</span></div>
+  <p class="art-body">Prospective 10-centre cohort (835 with baseline JOA &lt;15). Of 449 two-year neurological responders (ΔJOA ≥2.5), 47.2% failed to reach a meaningful SF-36 PCS gain; the discordant phenotype rose from 21.5% to 29.1% between 6 months and 2 years. Older age (OR 1.03/year) and longer symptom duration (OR 1.23) predicted PCS non-response.</p>
+  <a class="art-link" href="https://doi.org/10.1097/BRS.0000000000005959" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+<div class="art">
+  <div class="art-head"><h3>Bladder dysfunction and recovery after DCM surgery: pooled analysis of three AOSpine prospective studies</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Measure bladder function specifically in DCM — the mJOA item likely overstates true normalisation.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Spine</i> &middot; 14 Dec 2026 <span class="art-tag">Spine / Nerve</span></div>
+  <p class="art-body">1,045 patients (CSM-NA, CSM-I, CSM-PROTECT): 34.8% had baseline bladder dysfunction; 65.5% regained a normal mJOA bladder subscore by 12 months. Recovery depended on baseline health status (SF-36 PCS, NDI) rather than severity or technique; 10.1% developed new impairment; bladder and overall mJOA response disagreed in &gt;1 in 5 (κ 0.50).</p>
+  <a class="art-link" href="https://doi.org/10.1097/BRS.0000000000005962" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+</div>
+<div class="pair">
+<div class="art">
+  <div class="art-head"><h3>Sarcopenic obesity and outcomes after adult spinal deformity surgery</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Screen ASD candidates for sarcopenic obesity — a modifiable PJF risk factor for prehabilitation.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Spine</i> &middot; 14 Dec 2026 <span class="art-tag">Spine / Nerve</span></div>
+  <p class="art-body">490 ASD patients with 2-year follow-up; 39.2% had sarcopenic obesity (EWGSOP2 + BMI &gt;25). SO independently predicted proximal junctional failure (OR 1.81, 95% CI 1.01–3.25), with a dose–response across combined severity tiers (OR 1.27 per tier); sarcopenia alone was not predictive.</p>
+  <a class="art-link" href="https://doi.org/10.1097/BRS.0000000000005960" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+<div class="art">
+  <div class="art-head"><h3>MIS-TLIF in an ambulatory surgery centre vs inpatient: one-year cost-utility</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> For selected patients, single-level MIS fusion can safely move to day-case pathways.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Spine</i> &middot; 15 Dec 2026 <span class="art-tag">Spine / Nerve</span></div>
+  <p class="art-body">300 propensity-matched single-level MIS-TLIF patients (ASA 1–3). ASC cases had shorter surgery (104 vs 129 min) and stay (0.25 vs 1.13 d) with equivalent complications, readmissions and 1-year PROMs; 1-year costs were $24,082 vs $38,659 (Medicare). Inpatient care was not cost-effective (ICER ~$1.46 M/QALY).</p>
+  <a class="art-link" href="https://doi.org/10.1097/BRS.0000000000005966" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+</div>
+<div class="pair">
+<div class="art">
+  <div class="art-head"><h3>Proximity of the lateral femoral cutaneous nerve to the ASIS in meralgia paraesthetica vs cadavers</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Anatomical support for LFCN transposition away from the ASIS rather than simple decompression in refractory MP.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>World Neurosurgery</i> &middot; 18 Dec 2026 <span class="art-tag">Spine / Nerve</span></div>
+  <p class="art-body">Intra-operative measurements in 37 MP patients vs 24 cadavers: in MP the LFCN lay closer to, on, or lateral to the ASIS and more often in a suprailiac bony groove (p &lt; 0.0001).</p>
+  <a class="art-link" href="https://doi.org/10.1016/j.wneu.2026.125604" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+<div class="art">
+  <div class="art-head"><h3>Risk of spinal canal neoplasm after traumatic spinal cord injury (TriNetX)</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Intriguing but EHR-coded and prone to surveillance/misclassification bias — treat as hypothesis-generating; new myelopathic deterioration after SCI still merits imaging.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Journal of Neurology, Neurosurgery &amp; Psychiatry</i> &middot; 16 Dec 2026 <span class="art-tag">Spine / Nerve</span></div>
+  <p class="art-body">132,080 propensity-matched pairs: SCI associated with a higher hazard of incident spinal canal neoplasm (HR 6.92, 95% CI 3.80–11.55), strongest after complete SCI (HR 6.85) and absent in central cord syndrome (HR 1.31, NS); a case–control analysis (22,210 pairs) concurred.</p>
+  <a class="art-link" href="https://doi.org/10.1136/jnnp-2026-339997" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+</div>
+</div>
+<div class="sec">
+  <div class="sec-head">Head Injury &amp; Chronic Subdural Haematoma <span class="sec-count">5 articles</span></div>
+<div class="pair">
+<div class="art">
+  <div class="art-head"><h3>Generalisability of MMA-embolisation trials for chronic subdural haematoma to routine practice</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Expect higher recurrence than the RCTs suggest when extending MMAE to bilateral, post-craniotomy or poor-baseline patients.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Journal of NeuroInterventional Surgery</i> &middot; 18 Dec 2026 <span class="art-tag">Head Injury / TBI</span></div>
+  <p class="art-body">Of 102 consecutive real-world MMAE patients, 68.6% were ineligible for all five landmark RCTs (EMBOLISE, MAGIC-MT, MEMBRANE, EMPROTECT, STEM). Recurrence by each trial&#x27;s definition was 16.7–33.3%, versus 4.1–15.8% in the trial embolisation arms.</p>
+  <a class="art-link" href="https://doi.org/10.1136/jnis-2026-026610" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+<div class="art">
+  <div class="art-head"><h3>Scepter Mini balloon microcatheter vs conventional microcatheter for adjunctive MMA embolisation</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Balloon-assisted delivery improves embolic penetration and radiographic regression; clinical benefit is unproven.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Neuroradiology</i> &middot; 15 Dec 2026 <span class="art-tag">Head Injury / TBI</span></div>
+  <p class="art-body">70 patients (117 cSDH) after burr-hole drainage vs matched historical controls. Balloon-assisted Onyx-18 achieved distal penetration grade 3–4 in 100% vs 27.4% and ~1.1 mm less residual thickness at 1 and 3 months; 6-month mRS 0–2 did not differ significantly (92.0% vs 71.1%, p = 0.066).</p>
+  <a class="art-link" href="https://doi.org/10.1007/s00234-026-04303-2" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+</div>
+<div class="pair">
+<div class="art">
+  <div class="art-head"><h3>Sex differences in non-acute subdural haematoma: presentation, treatment and outcomes</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Audit local CSDH pathways for sex-based treatment gaps.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>AJNR</i> &middot; 18 Dec 2026 <span class="art-tag">Head Injury / TBI</span></div>
+  <p class="art-body">TriNetX (44,759) and NRD (35,148 operated) cohorts: women were less likely to undergo surgery within 6 months (11.6% vs 15.7%), had lower functional independence after drainage (40.4% vs 47.1%) and lower MMAE use (4.8% vs 6.2%); MMAE effect did not differ by sex.</p>
+  <a class="art-link" href="https://doi.org/10.3174/ajnr.A9767" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+<div class="art">
+  <div class="art-head"><h3>Sylvian fissure obliteration as a CT warning sign for SIH-associated bilateral chronic subdural haematoma</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Bilateral CSDH with effaced Sylvian fissures disproportionate to clot volume should prompt SIH work-up before burr holes.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>World Neurosurgery</i> &middot; 16 Dec 2026 <span class="art-tag">Head Injury / TBI</span></div>
+  <p class="art-body">Pilot of 4 SIH-associated vs 24 conventional bilateral CSDH: Sylvian Fissure Obliteration Score was markedly higher (median 4 vs 0, p &lt; 0.001) despite smaller haematomas, with brain-sagging markers and pseudo-SAH; fissures reappeared after epidural blood patch.</p>
+  <a class="art-link" href="https://doi.org/10.1016/j.wneu.2026.125594" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+</div>
+<div class="art">
+  <div class="art-head"><h3>Spotting missed concussions in the Home Alone &quot;wet bandits&quot; using FIFA injury criteria (BMJ Christmas)</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> A seasonal reminder that visible-sign concussion spotting frameworks are simple, reproducible and widely applicable.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>BMJ</i> &middot; 16 Dec 2026 <span class="art-tag">Head Injury / TBI</span></div>
+  <p class="art-body">Two FIFA injury spotters reviewed 15 head impacts: concerning mechanisms in 93%, motionlessness in 53%, and one red flag (no protective action on falling) mandating permanent &quot;removal from burglary&quot;.</p>
+  <a class="art-link" href="https://doi.org/10.1136/bmj-2026-101551" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+</div>
+<div class="sec">
+  <div class="sec-head">Cerebrovascular &amp; Neurointervention <span class="sec-count">2 articles</span></div>
+<div class="pair">
+<div class="art">
+  <div class="art-head"><h3>Management of unruptured cerebral aneurysms: SNIS standards and guidelines (endorsed by ANZSNR and ESMINT)</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> First major update since the 2015 AHA/ASA guidance; wall enhancement now formally enters risk stratification.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Journal of NeuroInterventional Surgery</i> &middot; 18 Dec 2026 <span class="art-tag">Vascular</span></div>
+  <p class="art-body">Multidisciplinary 2015–2025 evidence review for saccular UIAs ≤2.5 cm. Recommendations include risk-factor control (Class 1, B-NR); use of size, irregularity, growth and aneurysm wall enhancement to flag higher-risk aneurysms (2B); scoring systems as reasonable but non-definitive (2B); and screening where ≥2 first-degree relatives are affected.</p>
+  <a class="art-link" href="https://doi.org/10.1136/jnis-2026-026362" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+<div class="art">
+  <div class="art-head"><h3>Individualised clopidogrel dose reduction for hyper-responders during intracranial stenting/flow diversion</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> PRU-guided de-escalation is feasible and may cut bleeding in clopidogrel hyper-responders.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Neuroradiology</i> &middot; 15 Dec 2026 <span class="art-tag">Vascular</span></div>
+  <p class="art-body">Prospective 168-patient cohort (86% flow diversion): 57.2% were hyper-responders (PRU ≤80); stepwise tapering to as low as 5 mg maintained PRU ~143–152 without ischaemic events. Current PRU predicted loss of control; PRU ≥210 defined an 8% risk threshold.</p>
+  <a class="art-link" href="https://doi.org/10.1007/s00234-026-04293-1" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+</div>
+</div>
+<div class="sec">
+  <div class="sec-head">Neurology <span class="sec-count">7 articles</span></div>
+<div class="pair">
+<div class="art">
+  <div class="art-head"><h3>Melatonin use and phenoconversion in isolated REM sleep behaviour disorder</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Observational and hypothesis-generating, but cheap and safe — a strong case for an RCT of melatonin in prodromal synucleinopathy.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Brain</i> &middot; 15 Dec 2026 <span class="art-tag">Neurology</span></div>
+  <p class="art-body">194 vPSG-confirmed iRBD patients followed a median 5.5 years; 30.4% phenoconverted. Time-updated melatonin use was associated with lower hazard of phenoconversion (aHR 0.53, 95% CI 0.30–0.94), with a dose–response (aHR 0.90 per mg), robust to landmark and lagged-exposure sensitivity analyses.</p>
+  <a class="art-link" href="https://doi.org/10.1093/brain/awag434" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+<div class="art">
+  <div class="art-head"><h3>Five-year benefit of bilateral lenadogene nolparvovec gene therapy for LHON (REFLECT)</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Durable benefit at 5 years, with bilateral injection superior to unilateral.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Brain</i> &middot; 15 Dec 2026 <span class="art-tag">Neurology</span></div>
+  <p class="art-body">Final 5-year data from the randomised double-masked phase 3 REFLECT (m.11778G&gt;A ND4; 98 patients). BCVA improved ~+18–20 ETDRS letters from nadir; clinically relevant recovery in ≥1 eye in 75.0% bilaterally vs 60.0% unilaterally treated, with VFQ-25 gains and mostly mild intraocular inflammation.</p>
+  <a class="art-link" href="https://doi.org/10.1093/brain/awag429" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+</div>
+<div class="pair">
+<div class="art">
+  <div class="art-head"><h3>Cerebral amyloid angiopathy, stroke and subsequent risk of incident dementia (Medicare)</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> CAA confers high dementia risk independent of clinical stroke — counsel and screen cognition after a CAA diagnosis, including in neurosurgical ICH patients.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Annals of Neurology</i> &middot; 16 Dec 2026 <span class="art-tag">Neurology</span></div>
+  <p class="art-body">1,735,908 beneficiaries: 5-year dementia incidence 25.4% with CAA vs 7.3% without. Multistate Cox HRs: CAA without stroke 5.6 (4.6–6.8), CAA with stroke 4.8 (3.9–5.8), stroke without CAA 2.5.</p>
+  <a class="art-link" href="https://doi.org/10.1002/ana.78427" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+<div class="art">
+  <div class="art-head"><h3>LARGE-PD: GWAS and admixture mapping in Latin American Parkinson&#x27;s disease</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Ancestry-diverse genetics uncovers population-specific risk alleles relevant to future genetically stratified PD trials.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Brain</i> &middot; 14 Dec 2026 <span class="art-tag">Neurology</span></div>
+  <p class="art-body">Largest Latin American PD GWAS (discovery 1,504; replication 6,071; 11 countries), ancestry-aware (SAIGE, Tractor). Four genome-wide loci (ITPKB, SNCA, LRRK2, HIP1R); a deleterious ITPKB 5′UTR variant (OR 1.53, p = 3×10⁻¹⁰) enriched in Native American ancestry and nearly absent in Europeans.</p>
+  <a class="art-link" href="https://doi.org/10.1093/brain/awag357" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+</div>
+<div class="pair">
+<div class="art">
+  <div class="art-head"><h3>A 5′UTR CGG expansion in TBC1D7 causes oculopharyngodistal myopathy</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Add TBC1D7 to long-read repeat panels for OPDM, especially in European-ancestry patients.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Brain</i> &middot; 16 Dec 2026 <span class="art-tag">Neurology</span></div>
+  <p class="art-body">Heterozygous CGG expansions (87–160 repeats) in TBC1D7 in six patients from four European/mixed-descent families define a seventh OPDM locus; repeat methylation may explain non-penetrance; muscle shows p62-positive intranuclear inclusions.</p>
+  <a class="art-link" href="https://doi.org/10.1093/brain/awag430" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+<div class="art">
+  <div class="art-head"><h3>Nicotinamide mononucleotide rescues DHDDS-related myoclonus epilepsy and ataxia</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> A rational, repurposable therapy for a rare congenital disorder of glycosylation — model for organoid-to-n-of-1 translation.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Brain</i> &middot; 15 Dec 2026 <span class="art-tag">Neurology</span></div>
+  <p class="art-body">Patient-derived cortical organoids showed astrocytic cholesterol accumulation, dolichol depletion, glycosylation defects and deep-layer neuronal loss. A yeast screen identified NAD⁺ precursors; NMN reversed organoid phenotypes and improved ICARS and video-based coordination in six n-of-1 patient trials.</p>
+  <a class="art-link" href="https://doi.org/10.1093/brain/awag358" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+</div>
+<div class="art">
+  <div class="art-head"><h3>The Lancet Neurology &quot;2026 in review&quot; series, including &quot;Traumatic brain injury in 2026: shifting focus from acute injury to the continuum of care&quot;</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> A concise, authoritative digest of 2026&#x27;s practice-relevant advances for teaching and journal clubs.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>The Lancet Neurology</i> &middot; Indexed 15 Dec 2026 (January 2027 issue; exact online date not confirmed) <span class="art-tag">Neurology</span></div>
+  <p class="art-body">Expert year-end reviews across TBI (Cambridge NIHR Global Health group), stroke (thrombectomy, thrombolysis, secondary prevention), dementia, epilepsy, MS, movement disorders, neuromuscular gene therapy, sleep and neuroinfection.</p>
+  <a class="art-link" href="https://doi.org/10.1016/S1474-4422(26" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+</div>
+<div class="sec">
+  <div class="sec-head">Neuroscience <span class="sec-count">10 articles</span></div>
+<div class="pair">
+<div class="art">
+  <div class="art-head"><h3>Transcranial ultrasound neuromodulation of a human white matter tract</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> First causal evidence that non-invasive ultrasound can modulate human white matter — opens tract-targeted neuromodulation for stroke and demyelination.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>PNAS</i> &middot; 17 Dec 2026 <span class="art-tag">Neuroscience</span></div>
+  <p class="art-body">In 15 healthy adults, 5 Hz repetitive TUS of the left corticospinal tract at the superior internal capsule increased corticomotor excitability and I-wave facilitation, whereas motor-cortex TUS reduced intracortical inhibition; effects scaled with ultrasound pressure and tract FA.</p>
+  <a class="art-link" href="https://doi.org/10.1073/pnas.2601066123" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+<div class="art">
+  <div class="art-head"><h3>Brainstem adenosine rises during respiratory arrest in models of TBI, seizures and status epilepticus</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Brainstem adenosine is a candidate common pathway — and therapeutic target — for post-TBI apnoea and SUDEP.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>PNAS</i> &middot; 17 Dec 2026 <span class="art-tag">Neuroscience</span></div>
+  <p class="art-body">Dual-sensor fibre photometry showed brainstem adenosine and calcium spike rapidly after TBI; in fatal status epilepticus, minutes of ramping brainstem adenosine (without calcium rise) preceded death, distinguishing it from non-fatal SE.</p>
+  <a class="art-link" href="https://doi.org/10.1073/pnas.2620895123" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+</div>
+<div class="pair">
+<div class="art">
+  <div class="art-head"><h3>Perturbing blood flow in a small fraction of capillaries is sufficient to disrupt cortical neuronal activity</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Supports capillary stalling as a mechanism of cognitive dysfunction in small vessel disease and after embolic showers.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>PNAS</i> &middot; 15 Dec 2026 <span class="art-tag">Neuroscience</span></div>
+  <p class="art-body">Microsphere plugging of only ~2–3% of cortical capillary segments in healthy mice transiently disrupted the initiation of cortical calcium waves for up to 180 min, recovering by 24 h as spheres cleared; conventional functional-connectivity metrics missed the effect.</p>
+  <a class="art-link" href="https://doi.org/10.1073/pnas.2623699123" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+<div class="art">
+  <div class="art-head"><h3>Human MGE organoids generate fast-spiking parvalbumin interneurons and reveal SLC6A1 migration deficits</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> A scalable human source of inhibitory interneuron progenitors — relevant to cell-based epilepsy therapies such as interneuron grafting.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Neuron</i> &middot; 14 Dec 2026 <span class="art-tag">Neuroscience</span></div>
+  <p class="art-body">Single-rosette medial ganglionic eminence organoids produced abundant PV basket/axo-axonic-like fast-spiking interneurons that migrated into fused cortical organoids and integrated into networks; an SLC6A1 DEE model showed impaired migration and hyperexcitability.</p>
+  <a class="art-link" href="https://doi.org/10.1016/j.neuron.2026.11.012" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+</div>
+<div class="pair">
+<div class="art">
+  <div class="art-head"><h3>A pharynx-to-forebrain circuit transforms swallowing into rapid thirst satiation</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Mechanistic insight relevant to disordered thirst after hypothalamic/sellar surgery and in dysphagic patients.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Neuron</i> &middot; 17 Dec 2026 <span class="art-tag">Neuroscience</span></div>
+  <p class="art-body">Pharyngeal mechanosensation via PIEZO2 in nodose–jugular–petrosal ganglia ascends through NTS → parabrachial → median preoptic area to inhibit SFO thirst neurons, acting as a rate-dependent filter for rapid successive swallows.</p>
+  <a class="art-link" href="https://doi.org/10.1016/j.neuron.2026.10.025" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+<div class="art">
+  <div class="art-head"><h3>Three-dimensional interrogation of cell types and instinctive behaviour in the periaqueductal grey</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> A molecular atlas to refine PAG targeting in DBS for pain and autonomic disorders.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Neuron</i> &middot; 16 Dec 2026 <span class="art-tag">Neuroscience</span></div>
+  <p class="art-body">Spatial single-cell transcriptomics resolved &gt;100 neuronal populations in 19 spatial metaclusters, far beyond the classic four-column model; naturalistic behaviours recruited shared and behaviour-specific ensembles.</p>
+  <a class="art-link" href="https://doi.org/10.1016/j.neuron.2026.11.018" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+</div>
+<div class="pair">
+<div class="art">
+  <div class="art-head"><h3>A cortical functional network mediating naturalistic navigation in humans</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Defines a navigation network worth considering in awake-mapping and post-resection cognitive assessment.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Nature Neuroscience</i> &middot; 15 Dec 2026 <span class="art-tag">Neuroscience</span></div>
+  <p class="art-body">Voxelwise encoding models (38 feature spaces, 28,134 features) fitted to fMRI during VR driving identified 11 functionally distinct cortical regions (5 prefrontal, 3 parietal, 3 visual), each encoding a unique feature combination along broad cortical gradients.</p>
+  <a class="art-link" href="https://doi.org/10.1038/s41593-026-02528-1" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+<div class="art">
+  <div class="art-head"><h3>Generative causal testing bridges data-driven models and scientific theories in language neuroscience</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> A new paradigm for individualised language mapping that may eventually inform pre-surgical fMRI.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Nature Neuroscience</i> &middot; 16 Dec 2026 <span class="art-tag">Neuroscience</span></div>
+  <p class="art-body">LLM-derived encoding models generated natural-language hypotheses about voxel/ROI selectivity, which were then causally tested with LLM-generated stimuli, revealing new prefrontal micro-ROIs and fine-grained inter-area distinctions.</p>
+  <a class="art-link" href="https://doi.org/10.1038/s41593-026-02526-3" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+</div>
+<div class="pair">
+<div class="art">
+  <div class="art-head"><h3>Characterising brain network topography in children with precision neuroimaging</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Supports individual-level paediatric network mapping (e.g., for epilepsy and tumour surgery planning) given adequate data per child.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Nature Neuroscience</i> &middot; 17 Dec 2026 <span class="art-tag">Neuroscience</span></div>
+  <p class="art-body">12 children aged 8–12 scanned 3–12 times each: ~45 min of resting-state data achieved within-individual reliability ~0.9. Core network topography was shared, with most variability in association cortex — and lower between-individual variability than in adults.</p>
+  <a class="art-link" href="https://doi.org/10.1038/s41593-026-02494-8" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+<div class="art">
+  <div class="art-head"><h3>UBA5–ORP8 links UFMylation and lipophagy to suppress seizure susceptibility</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Identifies neuronal lipid homeostasis as a druggable axis in drug-resistant temporal lobe epilepsy.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Brain</i> &middot; 17 Dec 2026 <span class="art-tag">Neuroscience</span></div>
+  <p class="art-body">UBA5 was reduced in human TLE tissue and models; knockdown increased seizure susceptibility and overexpression reduced chronic seizures. UFMylation of ORP8 (K721/723/781/845) stabilised it, promoting lipid-droplet lipophagy and protecting PV⁺ interneurons from lipid peroxidation.</p>
+  <a class="art-link" href="https://doi.org/10.1093/brain/awag447" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+</div>
+</div>
+<div class="sec">
+  <div class="sec-head">Neuropathology <span class="sec-count">6 articles</span></div>
+<div class="pair">
+<div class="art">
+  <div class="art-head"><h3>CNS-BCOR tumours comprise two related but clinically distinct types: BCOR-ITD and BCOR-FUS</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Proposes a &quot;CNS-BCOR family&quot; for the next WHO classification — subtype by molecular testing, as morphology cannot separate them.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Neuro-Oncology</i> &middot; 15 Dec 2026 <span class="art-tag">Neuropathology</span></div>
+  <p class="art-body">148 BCOR-ITD and 81 BCOR-FUS tumours (methylation n = 220). Molecularly related but distinct; histologically indistinguishable (ependymoma-like, microcystic). BCOR-FUS was mostly supratentorial (92%) in older patients (median 20 vs 4 years), with less metastasis (10% vs 38%) and higher 5-year OS (92% vs 58%); radiotherapy improved PFS in both.</p>
+  <a class="art-link" href="https://doi.org/10.1093/neuonc/noag320" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+<div class="art">
+  <div class="art-head"><h3>Brain region- and solubility-dependent proteomic signatures of neurofibrillary tangle pathology</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Regional vulnerability to tau reflects distinct proteostatic states — relevant to region-specific biomarker and therapy design.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Acta Neuropathologica</i> &middot; 12 Dec 2026 <span class="art-tag">Neuropathology</span></div>
+  <p class="art-body">Sequential-fractionation DIA proteomics of inferior temporal vs middle frontal cortex from 27 Braak-staged brains identified 5,573 proteins, 452 differentially expressed and 693 differentially soluble with NFT burden; the two regions showed little overlap — active cytoskeletal remodelling frontally vs structural disruption temporally.</p>
+  <a class="art-link" href="https://doi.org/10.1007/s00401-026-03122-2" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+</div>
+<div class="pair">
+<div class="art">
+  <div class="art-head"><h3>Distinct 3D patterns of vascular smooth-muscle degeneration in CADASIL, HTRA1-related and sporadic SVD</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Monogenic SVDs degrade the vascular tree in distinct spatial patterns, implying different haemodynamic vulnerabilities.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Brain Pathology</i> &middot; 15 Dec 2026 <span class="art-tag">Neuropathology</span></div>
+  <p class="art-body">Tissue clearing and light-sheet microscopy of 442 vascular units (5,582 segments) showed disease-specific branch-level SMA loss — greatest in main branches in HTRA1 disease — while CADASIL had the most severe white matter pathology and HTRA1 the most clasmatodendrocytes.</p>
+  <a class="art-link" href="https://doi.org/10.1111/bpa.70177" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+<div class="art">
+  <div class="art-head"><h3>Spatial immune attenuation at the tumour–brain interface distinguishes invasive brain metastasis growth patterns</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Invasive-pattern metastases are immunologically &quot;cold&quot; at the margin — a rationale for supramarginal resection and margin-directed adjuvant therapy.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Brain Pathology</i> &middot; 13 Dec 2026 <span class="art-tag">Neuropathology</span></div>
+  <p class="art-body">Image-guided sampling plus ROI spatial transcriptomics of 15 metastases: highly invasive lesions had depleted immune abundance and antigen presentation (B2M, CD74, HLA-DRB) at the leading edge, with fewer CD4⁺/CD8⁺ cells on IHC; checkpoint transcripts tracked overall infiltration.</p>
+  <a class="art-link" href="https://doi.org/10.1111/bpa.70176" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+</div>
+<div class="pair">
+<div class="art">
+  <div class="art-head"><h3>Temporal changes in prevalence of Parkinson disease neuropathologies across birth cohorts</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> PD neuropathology prevalence is shifting with time — implying modifiable environmental determinants.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>JNNP</i> &middot; 16 Dec 2026 <span class="art-tag">Neuropathology</span></div>
+  <p class="art-body">1,759 harmonised autopsies (ROS/MAP-type cohorts) born 1905–1930: nigral Lewy pathology was stable, but nigral neuronal loss rose from 29% to 41–42% and pathological possible PD from 12% to 21% in later cohorts (age-standardised).</p>
+  <a class="art-link" href="https://doi.org/10.1136/jnnp-2026-339602" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+<div class="art">
+  <div class="art-head"><h3>Putaminal dopaminergic dysfunction in ALS shown by immunohistochemistry</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Presynaptic striatal dopaminergic failure is common in ALS and may underlie parkinsonism — DAT-SPECT abnormalities need not imply PD.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Journal of Neuropathology &amp; Experimental Neurology</i> &middot; 14 Dec 2026 <span class="art-tag">Neuropathology</span></div>
+  <p class="art-body">In 29 ALS-TDP autopsies, moderate–severe putaminal DAT and TH loss occurred in 72% and 69%, linked to advanced stage and FTLD-TDP type B, without excess nigral cell loss versus controls.</p>
+  <a class="art-link" href="https://doi.org/10.1093/jnen/nlag128" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+</div>
+</div>
+<div class="sec">
+  <div class="sec-head">Neuroradiology <span class="sec-count">7 articles</span></div>
+<div class="pair">
+<div class="art">
+  <div class="art-head"><h3>Atrial fibrillation and atherosclerotic intraplaque haemorrhage on vessel wall MRI</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Finding AF should not end the stroke work-up — vulnerable plaque frequently coexists and may need separate treatment.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>AJNR</i> &middot; 18 Dec 2026 <span class="art-tag">Neuroradiology</span></div>
+  <p class="art-body">805 acute stroke patients with 3D head-and-neck VWI: AF independently associated with IPH (OR 1.93, 95% CI 1.19–3.12), more strongly in antithrombotic-naive patients (OR 3.68); 43% of IPH cases also had AF.</p>
+  <a class="art-link" href="https://doi.org/10.3174/ajnr.A9771" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+<div class="art">
+  <div class="art-head"><h3>Deep-learning brain age from routine non-contrast head CT</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Opportunistic brain-health screening from ubiquitous emergency CT is becoming feasible.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>AJNR</i> &middot; 18 Dec 2026 <span class="art-tag">Neuroradiology</span></div>
+  <p class="art-body">Trained on 5,861 clinical NCCTs: internal MAE 3.72 years (R² 0.946), external MAE 5.17 years after calibration; brain-age gap rose 1.47 years per grade of reported volume loss and 0.88 years per grade of microvascular change.</p>
+  <a class="art-link" href="https://doi.org/10.3174/ajnr.A9770" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+</div>
+<div class="pair">
+<div class="art">
+  <div class="art-head"><h3>Hyperpolarised ¹³C MRI captures Warburg metabolism in primary CNS lymphoma (pilot)</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Metabolic imaging may help distinguish active PCNSL from treatment effect when conventional MRI is equivocal.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>AJNR</i> &middot; 16 Dec 2026 <span class="art-tag">Neuroradiology</span></div>
+  <p class="art-body">Dynamic HP-[1-¹³C]pyruvate MRI in 8 PCNSL patients (6 analysable) showed elevated pyruvate-to-lactate conversion (kPL) in contrast-enhancing lesions of progressive and newly diagnosed disease, complemented by ¹H-MRSI lactate and choline indices, with change after methotrexate.</p>
+  <a class="art-link" href="https://doi.org/10.3174/ajnr.A9764" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+<div class="art">
+  <div class="art-head"><h3>MRI patterns of post-treatment radiation effects in children with ATRT or ETMR</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> In embryonal tumours, multifocal in-field enhancement without diffusion restriction should prompt watchful re-imaging, not escalation.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>Journal of Neuro-Oncology</i> &middot; 18 Dec 2026 <span class="art-tag">Neuroradiology</span></div>
+  <p class="art-body">Eight children after HDC/ASCT plus RT: radiation effects appeared a median 6 months after RT as multifocal enhancement within boost fields, without restricted diffusion or mass effect, with hypoperfusion and lactate/lipid peaks. Five were misdiagnosed as progression and received additional therapy, which delayed regression.</p>
+  <a class="art-link" href="https://doi.org/10.1007/s11060-026-05910-y" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+</div>
+<div class="pair">
+<div class="art">
+  <div class="art-head"><h3>Biobank-scale benchmarking of automated white matter hyperintensity segmentation</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> WMH effect sizes are tool-dependent — report the method and avoid cross-study pooling of absolute volumes.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>NeuroImage</i> &middot; 18 Dec 2026 <span class="art-tag">Neuroradiology</span></div>
+  <p class="art-body">Eight methods on 30,083 UK Biobank participants: median WMH volume varied fivefold (577–2,847 mm³); ranking was concordant (ρ 0.61–0.98) but Dice only 0.27–0.77; per-SD stroke HRs ranged 1.52–2.00 with no method best across endpoints; deep WMH were most method-dependent.</p>
+  <a class="art-link" href="https://doi.org/10.1016/j.neuroimage.2026.122404" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+<div class="art">
+  <div class="art-head"><h3>Post-glymphatic structures, glymphatic function and cognition in cerebral small vessel disease</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> Parasagittal dural space volume is an emerging non-invasive neurofluid marker of vascular cognitive impairment (and of interest in NPH research).</div>
+  <div class="art-meta"><strong>Source:</strong> <i>AJNR</i> &middot; 16 Dec 2026 <span class="art-tag">Neuroradiology</span></div>
+  <p class="art-body">211 participants (controls, mild and severe CSVD): larger parasagittal dural space volume and lower DTI-ALPS index independently associated with CSVD severity and poorer cognition; PSD volume correlated with choroid plexus volume.</p>
+  <a class="art-link" href="https://doi.org/10.3174/ajnr.A9759" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+</div>
+<div class="art">
+  <div class="art-head"><h3>Flow-diffusion qBOLD: contrast- and gas-free MRI mapping of cerebral oxygen metabolism</h3></div>
+  <div class="takeaway"><span class="takeaway-label">Takeaway</span> A step towards routine, challenge-free CMRO₂/OEF mapping for stroke, tumour and TBI imaging.</div>
+  <div class="art-meta"><strong>Source:</strong> <i>NeuroImage</i> &middot; 16 Dec 2026 <span class="art-tag">Neuroradiology</span></div>
+  <p class="art-body">A physiology-informed oxygen-transport model integrated into quantitative BOLD gave well-conditioned inversion (median OEF error 2.2 percentage points for 10% parameter errors) and no population-mean bias versus breath-hold calibrated BOLD in 12 volunteers.</p>
+  <a class="art-link" href="https://doi.org/10.1016/j.neuroimage.2026.122382" target="_blank" rel="noopener">Original source &#x2197;</a>
+</div>
+</div>
+<div class="tbl-title">Summary Table</div>
+<div class="tbl-wrap">
+  <table class="tbl">
+    <thead><tr><th>#</th><th>Title</th><th>Source</th><th>Date</th><th>Key Finding</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Ifezuntirgene inilparvovec (AMT-130) for Huntington&#x27;s disease: 3-year pooled phase 1/2 analysis vs external controls</td><td><i>The Lancet Neurology</i></td><td>14 Dec</td><td>cUHDRS decline slowed (Δ1.14 vs ECA)</td></tr>
+      <tr><td>2</td><td>The neuronal circuit architecture of mouse brains: &gt;25,000 single-neuron reconstructions (BICCN)</td><td><i>Nature</i></td><td>16 Dec</td><td>&gt;25,000 reconstructed neurons, open</td></tr>
+      <tr><td>3</td><td>LIBREXIA Stroke: milvexian misses primary endpoint for secondary stroke prevention</td><td><i>HCPLive (BMS/J&amp;J topline release)</i></td><td>14 Dec</td><td>Missed primary endpoint; no bleeding excess</td></tr>
+      <tr><td>4</td><td>Applied Terminology for intracranial meningioma location: harmonising real-world nomenclature (42-centre, 7,594 patients)</td><td><i>Neurosurgery</i></td><td>17 Dec</td><td>20-site harmonised vocabulary; granularity adds no recurrence prediction</td></tr>
+      <tr><td>5</td><td>The limits of stalk effect: sex-based differences in prolactin in non-functioning pituitary adenomas</td><td><i>Neurosurgery</i></td><td>17 Dec</td><td>95th centile 48 ng/mL men vs 108 ng/mL women</td></tr>
+      <tr><td>6</td><td>Endoscopic endonasal surgery for clival chordomas: 20-year single-centre experience</td><td><i>Journal of Neuro-Oncology</i></td><td>15 Dec</td><td>5-yr OS 70%; STR and Ki-67 predict worse survival</td></tr>
+      <tr><td>7</td><td>Management outcomes of facial nerve schwannomas: SRS vs open resection vs observation</td><td><i>Journal of Neuro-Oncology</i></td><td>14 Dec</td><td>15-yr LC 100% SRS; modality does not predict CN VII outcome</td></tr>
+      <tr><td>8</td><td>Human vs large-language-model interpretation of Simpson grade after meningioma resection</td><td><i>Journal of Neuro-Oncology</i></td><td>15 Dec</td><td>Retrospective grading κ 0.46; LLM no better</td></tr>
+      <tr><td>9</td><td>CNS solitary fibrous tumours: WHO CNS5 grading vs a CNS-adapted soft-tissue risk model (multicentre)</td><td><i>Journal of Neuro-Oncology</i></td><td>12 Dec</td><td>Age, diameter, mitoses predict PFS; WHO grade adequate</td></tr>
+      <tr><td>10</td><td>Five-year prospective study of cognition after radiation to the hippocampus and other brain regions in adult primary brain tumours</td><td><i>Neuro-Oncology</i></td><td>12 Dec</td><td>Left hippocampal/temporal dose → worse verbal learning</td></tr>
+      <tr><td>11</td><td>Standalone embolisation of intracranial meningiomas: evidence and technique</td><td><i>Journal of NeuroInterventional Surgery</i></td><td>15 Dec</td><td>~82% volume reduction at 12 months in selected tumours</td></tr>
+      <tr><td>12</td><td>Reappraising intraparenchymal and intraventricular schwannomas: 158 cases</td><td><i>World Neurosurgery</i></td><td>18 Dec</td><td>GTR 90%, recurrence 1.2%</td></tr>
+      <tr><td>13</td><td>Shunt dependency and neurodevelopmental outcomes in infants with low-grade glioma (HIT-LOGGIC registry)</td><td><i>Journal of Neuro-Oncology</i></td><td>14 Dec</td><td>32.8% shunted; linked to special needs</td></tr>
+      <tr><td>14</td><td>Origins of raised intracranial pressure in FGFR2-related craniosynostoses</td><td><i>Neurosurgery</i></td><td>17 Dec</td><td>Foramen magnum + jugular stenosis drive raised ICP</td></tr>
+      <tr><td>15</td><td>Salvage boron neutron capture therapy plus bevacizumab for recurrent DIPG</td><td><i>Journal of Neuro-Oncology</i></td><td>15 Dec</td><td>OS 256 vs 104 days (HR 0.19), PFS unchanged</td></tr>
+      <tr><td>16</td><td>Neurological recovery does not ensure patient-reported physical recovery after surgery for degenerative cervical myelopathy</td><td><i>Spine</i></td><td>14 Dec</td><td>47% of JOA responders lack PCS gain</td></tr>
+      <tr><td>17</td><td>Bladder dysfunction and recovery after DCM surgery: pooled analysis of three AOSpine prospective studies</td><td><i>Spine</i></td><td>14 Dec</td><td>35% affected; 65% normalise at 12 months</td></tr>
+      <tr><td>18</td><td>Sarcopenic obesity and outcomes after adult spinal deformity surgery</td><td><i>Spine</i></td><td>14 Dec</td><td>PJF OR 1.81 with dose–response</td></tr>
+      <tr><td>19</td><td>MIS-TLIF in an ambulatory surgery centre vs inpatient: one-year cost-utility</td><td><i>Spine</i></td><td>15 Dec</td><td>Equal outcomes, ~40% lower cost</td></tr>
+      <tr><td>20</td><td>Proximity of the lateral femoral cutaneous nerve to the ASIS in meralgia paraesthetica vs cadavers</td><td><i>World Neurosurgery</i></td><td>18 Dec</td><td>LFCN closer to/over ASIS; supports transposition</td></tr>
+      <tr><td>21</td><td>Risk of spinal canal neoplasm after traumatic spinal cord injury (TriNetX)</td><td><i>Journal of Neurology, Neurosurgery &amp; Psychiatry</i></td><td>16 Dec</td><td>HR 6.92 (hypothesis-generating)</td></tr>
+      <tr><td>22</td><td>Generalisability of MMA-embolisation trials for chronic subdural haematoma to routine practice</td><td><i>Journal of NeuroInterventional Surgery</i></td><td>18 Dec</td><td>69% ineligible for all RCTs; higher recurrence</td></tr>
+      <tr><td>23</td><td>Scepter Mini balloon microcatheter vs conventional microcatheter for adjunctive MMA embolisation</td><td><i>Neuroradiology</i></td><td>15 Dec</td><td>Better penetration; clinical benefit unproven</td></tr>
+      <tr><td>24</td><td>Sex differences in non-acute subdural haematoma: presentation, treatment and outcomes</td><td><i>AJNR</i></td><td>18 Dec</td><td>Women less often operated, worse independence</td></tr>
+      <tr><td>25</td><td>Sylvian fissure obliteration as a CT warning sign for SIH-associated bilateral chronic subdural haematoma</td><td><i>World Neurosurgery</i></td><td>16 Dec</td><td>CT sign of SIH before burr holes (pilot)</td></tr>
+      <tr><td>26</td><td>Spotting missed concussions in the Home Alone &quot;wet bandits&quot; using FIFA injury criteria (BMJ Christmas)</td><td><i>BMJ</i></td><td>16 Dec</td><td>15 impacts; 1 red flag for removal</td></tr>
+      <tr><td>27</td><td>Management of unruptured cerebral aneurysms: SNIS standards and guidelines (endorsed by ANZSNR and ESMINT)</td><td><i>Journal of NeuroInterventional Surgery</i></td><td>18 Dec</td><td>Wall enhancement enters risk stratification</td></tr>
+      <tr><td>28</td><td>Individualised clopidogrel dose reduction for hyper-responders during intracranial stenting/flow diversion</td><td><i>Neuroradiology</i></td><td>15 Dec</td><td>Tapering to 5 mg feasible without ischaemia</td></tr>
+      <tr><td>29</td><td>Melatonin use and phenoconversion in isolated REM sleep behaviour disorder</td><td><i>Brain</i></td><td>15 Dec</td><td>aHR 0.53 for phenoconversion</td></tr>
+      <tr><td>30</td><td>Five-year benefit of bilateral lenadogene nolparvovec gene therapy for LHON (REFLECT)</td><td><i>Brain</i></td><td>15 Dec</td><td>+18–20 letters; bilateral superior</td></tr>
+      <tr><td>31</td><td>Cerebral amyloid angiopathy, stroke and subsequent risk of incident dementia (Medicare)</td><td><i>Annals of Neurology</i></td><td>16 Dec</td><td>HR 5.6 for dementia independent of stroke</td></tr>
+      <tr><td>32</td><td>LARGE-PD: GWAS and admixture mapping in Latin American Parkinson&#x27;s disease</td><td><i>Brain</i></td><td>14 Dec</td><td>Ancestry-specific ITPKB risk variant</td></tr>
+      <tr><td>33</td><td>A 5′UTR CGG expansion in TBC1D7 causes oculopharyngodistal myopathy</td><td><i>Brain</i></td><td>16 Dec</td><td>New repeat-expansion locus</td></tr>
+      <tr><td>34</td><td>Nicotinamide mononucleotide rescues DHDDS-related myoclonus epilepsy and ataxia</td><td><i>Brain</i></td><td>15 Dec</td><td>Organoid rescue + n-of-1 benefit</td></tr>
+      <tr><td>35</td><td>The Lancet Neurology &quot;2026 in review&quot; series, including &quot;Traumatic brain injury in 2026: shifting focus from acute injury to the continuum of care&quot;</td><td><i>The Lancet Neurology</i></td><td>15 Dec</td><td>Year-end expert synthesis</td></tr>
+      <tr><td>36</td><td>Transcranial ultrasound neuromodulation of a human white matter tract</td><td><i>PNAS</i></td><td>17 Dec</td><td>CST excitability modulated non-invasively</td></tr>
+      <tr><td>37</td><td>Brainstem adenosine rises during respiratory arrest in models of TBI, seizures and status epilepticus</td><td><i>PNAS</i></td><td>17 Dec</td><td>Adenosine ramp precedes fatal SE apnoea</td></tr>
+      <tr><td>38</td><td>Perturbing blood flow in a small fraction of capillaries is sufficient to disrupt cortical neuronal activity</td><td><i>PNAS</i></td><td>15 Dec</td><td>Plugging 2–3% of capillaries suffices</td></tr>
+      <tr><td>39</td><td>Human MGE organoids generate fast-spiking parvalbumin interneurons and reveal SLC6A1 migration deficits</td><td><i>Neuron</i></td><td>14 Dec</td><td>SLC6A1 migration deficit; graftable source</td></tr>
+      <tr><td>40</td><td>A pharynx-to-forebrain circuit transforms swallowing into rapid thirst satiation</td><td><i>Neuron</i></td><td>17 Dec</td><td>PIEZO2 swallow signal inhibits SFO</td></tr>
+      <tr><td>41</td><td>Three-dimensional interrogation of cell types and instinctive behaviour in the periaqueductal grey</td><td><i>Neuron</i></td><td>16 Dec</td><td>&gt;100 neuronal types, 19 metaclusters</td></tr>
+      <tr><td>42</td><td>A cortical functional network mediating naturalistic navigation in humans</td><td><i>Nature Neuroscience</i></td><td>15 Dec</td><td>11 functionally distinct regions</td></tr>
+      <tr><td>43</td><td>Generative causal testing bridges data-driven models and scientific theories in language neuroscience</td><td><i>Nature Neuroscience</i></td><td>16 Dec</td><td>LLM-generated causal tests of selectivity</td></tr>
+      <tr><td>44</td><td>Characterising brain network topography in children with precision neuroimaging</td><td><i>Nature Neuroscience</i></td><td>17 Dec</td><td>Reliability ~0.9 with ~45 min</td></tr>
+      <tr><td>45</td><td>UBA5–ORP8 links UFMylation and lipophagy to suppress seizure susceptibility</td><td><i>Brain</i></td><td>17 Dec</td><td>UFMylation axis suppresses seizures</td></tr>
+      <tr><td>46</td><td>CNS-BCOR tumours comprise two related but clinically distinct types: BCOR-ITD and BCOR-FUS</td><td><i>Neuro-Oncology</i></td><td>15 Dec</td><td>BCOR-ITD vs BCOR-FUS distinct outcomes</td></tr>
+      <tr><td>47</td><td>Brain region- and solubility-dependent proteomic signatures of neurofibrillary tangle pathology</td><td><i>Acta Neuropathologica</i></td><td>12 Dec</td><td>Region-specific proteostasis in tauopathy</td></tr>
+      <tr><td>48</td><td>Distinct 3D patterns of vascular smooth-muscle degeneration in CADASIL, HTRA1-related and sporadic SVD</td><td><i>Brain Pathology</i></td><td>15 Dec</td><td>Disease-specific branch-level SMA loss</td></tr>
+      <tr><td>49</td><td>Spatial immune attenuation at the tumour–brain interface distinguishes invasive brain metastasis growth patterns</td><td><i>Brain Pathology</i></td><td>13 Dec</td><td>Invasive BrM are immune-cold at margin</td></tr>
+      <tr><td>50</td><td>Temporal changes in prevalence of Parkinson disease neuropathologies across birth cohorts</td><td><i>JNNP</i></td><td>16 Dec</td><td>Nigral loss 29% → 42% across cohorts</td></tr>
+      <tr><td>51</td><td>Putaminal dopaminergic dysfunction in ALS shown by immunohistochemistry</td><td><i>Journal of Neuropathology &amp; Experimental Neurology</i></td><td>14 Dec</td><td>DAT/TH loss in ~70% of ALS-TDP</td></tr>
+      <tr><td>52</td><td>Atrial fibrillation and atherosclerotic intraplaque haemorrhage on vessel wall MRI</td><td><i>AJNR</i></td><td>18 Dec</td><td>OR 1.93 (3.68 if antithrombotic-naive)</td></tr>
+      <tr><td>53</td><td>Deep-learning brain age from routine non-contrast head CT</td><td><i>AJNR</i></td><td>18 Dec</td><td>External MAE 5.2 years</td></tr>
+      <tr><td>54</td><td>Hyperpolarised ¹³C MRI captures Warburg metabolism in primary CNS lymphoma (pilot)</td><td><i>AJNR</i></td><td>16 Dec</td><td>kPL maps Warburg metabolism</td></tr>
+      <tr><td>55</td><td>MRI patterns of post-treatment radiation effects in children with ATRT or ETMR</td><td><i>Journal of Neuro-Oncology</i></td><td>18 Dec</td><td>Multifocal in-field enhancement, no DWI restriction</td></tr>
+      <tr><td>56</td><td>Biobank-scale benchmarking of automated white matter hyperintensity segmentation</td><td><i>NeuroImage</i></td><td>18 Dec</td><td>5-fold volume variation across tools</td></tr>
+      <tr><td>57</td><td>Post-glymphatic structures, glymphatic function and cognition in cerebral small vessel disease</td><td><i>AJNR</i></td><td>16 Dec</td><td>PSD volume and ALPS track CSVD and cognition</td></tr>
+      <tr><td>58</td><td>Flow-diffusion qBOLD: contrast- and gas-free MRI mapping of cerebral oxygen metabolism</td><td><i>NeuroImage</i></td><td>16 Dec</td><td>Challenge-free OEF/CMRO₂ mapping</td></tr>
+    </tbody>
+  </table>
+</div>
+<footer class="foot">
+  <p><strong>Supervising Curator:</strong> G Narenthiran FEBNS FRCS(SN) &middot; g_narenthiran@hotmail.com</p>
+  <p>Prepared for research awareness &middot; Always consult original publications and authoritative guidance</p>
+  <p>Coverage period: 12–19 December 2026 &middot; 0 duplicates removed versus the 12 December 2026 issue</p>
+</footer>
+</div>
+</body>
+</html>
